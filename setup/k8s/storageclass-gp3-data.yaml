@@ -1,0 +1,21 @@
+# The `ebs` storage profile's data volumes (SETUP.md §3): gp3 with 20,000 IOPS and 600 MiB/s,
+# about the server instance's baseline EBS performance. The size comes from each claim (1,000 GiB).
+# OpenSearch's volumes on `ebs` use the baseline class `gp3` instead.
+# ../cluster.sh fills in the volume tags from BENCH_TAGS (one tagSpecification_N parameter per tag),
+# plus a tag with the claim's namespace, so every volume can be traced to its stack.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3-data
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+allowVolumeExpansion: true
+mountOptions: [noatime]
+parameters:
+  type: gp3
+  iops: "20000"
+  throughput: "600"
+  csi.storage.k8s.io/fstype: xfs
+  encrypted: "true"
+${EBS_TAG_PARAMETERS}

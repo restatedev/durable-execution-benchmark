@@ -1,0 +1,7 @@
+# Example S3 backend settings: terraform init -backend-config=<your copy of this file>
+# The bucket is created once by ../bootstrap-state.sh.
+bucket       = "<state-bucket-name>"
+key          = "eks/terraform.tfstate"
+region       = "us-east-1"
+use_lockfile = true
+# profile    = "<aws-cli-profile>"

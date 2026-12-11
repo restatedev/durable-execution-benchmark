@@ -1,0 +1,185 @@
+{
+  "run_id": "20261209-sf-w4-f1b",
+  "window_s": 1800,
+  "slow_s": [
+    300,
+    600
+  ],
+  "phases": [
+    {
+      "name": "warmup",
+      "kind": "warmup",
+      "measured": false,
+      "start": "2026-12-09T17:28:28.84157217Z",
+      "end": "2026-12-09T17:29:29.233719197Z",
+      "scheduled": 83108,
+      "completed": 83108,
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "failed_by_reason": {},
+      "not_accepted_by_cause": {},
+      "not_accepted_collected": {},
+      "completed_slower_than": {},
+      "share": {
+        "failed": 0,
+        "not_accepted": 0,
+        "not_completed": 0,
+        "slower_than_300s": 0,
+        "slower_than_600s": 0
+      },
+      "completion_ms": {
+        "p50": 19,
+        "p90": 25,
+        "p99": 33,
+        "p999": 42,
+        "max": 78
+      },
+      "start_delay_ms": {
+        "p50": 10,
+        "p90": 15,
+        "p99": 21,
+        "p999": 28,
+        "max": 73
+      },
+      "execution_ms": {
+        "p50": 8,
+        "p90": 11,
+        "p99": 16,
+        "p999": 24,
+        "max": 49
+      }
+    },
+    {
+      "name": "step1",
+      "kind": "measured",
+      "measured": true,
+      "start": "2026-12-09T17:29:28.84157217Z",
+      "end": "2026-12-09T17:34:29.233719197Z",
+      "scheduled": 415991,
+      "completed": 415991,
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "failed_by_reason": {},
+      "not_accepted_by_cause": {},
+      "not_accepted_collected": {},
+      "completed_slower_than": {},
+      "share": {
+        "failed": 0,
+        "not_accepted": 0,
+        "not_completed": 0,
+        "slower_than_300s": 0,
+        "slower_than_600s": 0
+      },
+      "completion_ms": {
+        "p50": 21,
+        "p90": 28,
+        "p99": 38,
+        "p999": 48,
+        "max": 678
+      },
+      "start_delay_ms": {
+        "p50": 12,
+        "p90": 18,
+        "p99": 25,
+        "p999": 32,
+        "max": 657
+      },
+      "execution_ms": {
+        "p50": 9,
+        "p90": 12,
+        "p99": 18,
+        "p999": 26,
+        "max": 623
+      }
+    },
+    {
+      "name": "step2",
+      "kind": "measured",
+      "measured": true,
+      "start": "2026-12-09T17:34:28.84157217Z",
+      "end": "2026-12-09T17:39:29.233719197Z",
+      "scheduled": 415759,
+      "completed": 415759,
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "failed_by_reason": {},
+      "not_accepted_by_cause": {},
+      "not_accepted_collected": {},
+      "completed_slower_than": {},
+      "share": {
+        "failed": 0,
+        "not_accepted": 0,
+        "not_completed": 0,
+        "slower_than_300s": 0,
+        "slower_than_600s": 0
+      },
+      "completion_ms": {
+        "p50": 22,
+        "p90": 30,
+        "p99": 42,
+        "p999": 53,
+        "max": 695
+      },
+      "start_delay_ms": {
+        "p50": 13,
+        "p90": 19,
+        "p99": 27,
+        "p999": 35,
+        "max": 654
+      },
+      "execution_ms": {
+        "p50": 9,
+        "p90": 13,
+        "p99": 19,
+        "p999": 30,
+        "max": 659
+      }
+    }
+  ],
+  "measured": {
+    "name": "measured",
+    "measured": true,
+    "start": "2026-12-09T17:29:28.84157217Z",
+    "end": "2026-12-09T17:39:29.233719197Z",
+    "scheduled": 831750,
+    "completed": 831750,
+    "failed": 0,
+    "not_accepted": 0,
+    "not_completed": 0,
+    "failed_by_reason": {},
+    "not_accepted_by_cause": {},
+    "not_accepted_collected": {},
+    "completed_slower_than": {},
+    "share": {
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "slower_than_300s": 0,
+      "slower_than_600s": 0
+    },
+    "completion_ms": {
+      "p50": 21,
+      "p90": 29,
+      "p99": 40,
+      "p999": 51,
+      "max": 695
+    },
+    "start_delay_ms": {
+      "p50": 12,
+      "p90": 18,
+      "p99": 26,
+      "p999": 34,
+      "max": 657
+    },
+    "execution_ms": {
+      "p50": 9,
+      "p90": 13,
+      "p99": 19,
+      "p999": 28,
+      "max": 659
+    }
+  }
+}

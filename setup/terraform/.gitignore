@@ -1,0 +1,27 @@
+# Written by `terraform init`: provider plugins, and the backend settings (they name the state bucket)
+.terraform/
+
+# State and plans: state lives in the S3 backend
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Account-specific values (account ID, profile, bucket names): keep them outside the repository
+*.tfvars
+*.tfvars.json
+*.tfbackend
+!*.example.tfvars
+!*.example.tfbackend
+
+# Local overrides and CLI configuration
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# .terraform.lock.hcl is committed on purpose: it pins the provider versions and checksums

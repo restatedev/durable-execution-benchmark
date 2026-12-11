@@ -1,0 +1,152 @@
+# Restate service pods (RESTATE.md §1, SETUP.md §4): plain Deployments behind ClusterIP Services,
+# registered with Restate by URL. 18 pods × 2 vCPU / 4 GiB on the stack's 3 app nodes (apps-${STACK}, 6 per node).
+#   restate-svc     serves W and Counter (W1–W4 and A1)
+#   restate-branch  serves Branch: W4's sub-workflows and W2a/W2b's steps; scaled to 0 except in W2a, W2b, W4
+# W2a, W2b and W4 split the same 18 pods into 6 parent pods (restate-svc) and 12 branch pods (restate-branch).
+# restate.sh fills in ${APP_IMAGE} (restate/, pinned by digest), the replica counts and ${STACK}.
+# The endpoint keeps Node's HTTP/2 defaults; the server caps the streams per connection at 8, its default (`worker.invoker.http2-streams-per-connection-limit`).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: restate-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: restate-svc
+  namespace: restate-app
+spec:
+  replicas: ${SVC_REPLICAS}
+  selector:
+    matchLabels: { app: restate-svc }
+  template:
+    metadata:
+      labels:
+        app: restate-svc
+        bench/app: restate
+        # allows egress from the Restate pods under the operator's NetworkPolicies
+        allow.restate.dev/restate: "true"
+    spec:
+      nodeSelector: { bench/pool: apps-${STACK} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: apps-${STACK}, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          # S4's standby app nodes (bench/standby taint) don't count until the join lifts the taint
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels: { app: restate-svc }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: ${APP_IMAGE}
+          env:
+            - { name: RESTATE_SERVICES, value: "W,Counter" }
+            # 2 Node.js processes (node:cluster), one event loop each, per 2-vCPU pod
+            - { name: NODE_PROCESSES, value: "2" }
+            # F1 (WORKLOAD.md §11): step counters that survive a SIGKILL, one file per process ("": off; orchestrate.sh)
+            - { name: STEP_COUNTER_DIR, value: "${STEP_COUNTER_DIR}" }
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+          ports:
+            - { name: restate, containerPort: 9080 }
+            - { name: metrics, containerPort: 9464 }
+          readinessProbe:
+            tcpSocket: { port: restate }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "2", memory: 4Gi }
+            limits: { cpu: "2", memory: 4Gi }
+          volumeMounts:
+            - { name: counters, mountPath: /counters }
+      volumes:
+        - name: counters
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: restate-branch
+  namespace: restate-app
+spec:
+  replicas: ${BRANCH_REPLICAS}
+  selector:
+    matchLabels: { app: restate-branch }
+  template:
+    metadata:
+      labels:
+        app: restate-branch
+        bench/app: restate
+        allow.restate.dev/restate: "true"
+    spec:
+      nodeSelector: { bench/pool: apps-${STACK} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: apps-${STACK}, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          # S4's standby app nodes (bench/standby taint) don't count until the join lifts the taint
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels: { app: restate-branch }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: ${APP_IMAGE}
+          env:
+            - { name: RESTATE_SERVICES, value: "Branch" }
+            # 2 Node.js processes (node:cluster), one event loop each, per 2-vCPU pod
+            - { name: NODE_PROCESSES, value: "2" }
+            # F1 (WORKLOAD.md §11): step counters that survive a SIGKILL, one file per process ("": off; orchestrate.sh)
+            - { name: STEP_COUNTER_DIR, value: "${STEP_COUNTER_DIR}" }
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+          ports:
+            - { name: restate, containerPort: 9080 }
+            - { name: metrics, containerPort: 9464 }
+          readinessProbe:
+            tcpSocket: { port: restate }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "2", memory: 4Gi }
+            limits: { cpu: "2", memory: 4Gi }
+          volumeMounts:
+            - { name: counters, mountPath: /counters }
+      volumes:
+        - name: counters
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: restate-svc
+  namespace: restate-app
+spec:
+  selector: { app: restate-svc }
+  ports:
+    - { name: restate, port: 9080, targetPort: restate, appProtocol: kubernetes.io/h2c }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: restate-branch
+  namespace: restate-app
+spec:
+  selector: { app: restate-branch }
+  ports:
+    - { name: restate, port: 9080, targetPort: restate, appProtocol: kubernetes.io/h2c }
+---
+# Prometheus scrapes the server pods (port 5122) and the service pods (port 9464).
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: restate-app
+  namespace: restate-app
+spec:
+  selector:
+    matchLabels: { bench/app: restate }
+  podMetricsEndpoints:
+    - { port: metrics, path: /metrics }

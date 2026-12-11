@@ -1,0 +1,786 @@
+{
+  "max_rate": 599,
+  "p99_limit_ms": 1000,
+  "hold_s": 600,
+  "held_passed_rates": [
+    479,
+    599
+  ],
+  "held_failed_rates": [
+    3644,
+    2429,
+    1619,
+    1079,
+    719,
+    659,
+    629
+  ],
+  "p99_limit_rule": {
+    "reference_rate": 10,
+    "floor_ms": 1000,
+    "factor_of_reference_p50": 10
+  },
+  "reference": {
+    "rate": 10,
+    "offered_rate": 9.999,
+    "throughput": 10.066666666666666,
+    "scheduled": 604,
+    "ok": 604,
+    "failed": 0,
+    "dropped": 0,
+    "unfinished": 0,
+    "p50_ms_max": 30.463,
+    "p99_ms_max": 153.983,
+    "latency": {
+      "count": 604,
+      "mean_ms": 39.71382781456953,
+      "p50_ms": 30.111,
+      "p90_ms": 69.823,
+      "p99_ms": 116.223,
+      "p999_ms": 250.751,
+      "max_ms": 267.519
+    },
+    "latency_by_class": {
+      "hot": {
+        "count": 119,
+        "mean_ms": 32.12430252100841,
+        "p50_ms": 26.383,
+        "p90_ms": 54.431,
+        "p99_ms": 88.383,
+        "p999_ms": 91.391,
+        "max_ms": 91.391
+      },
+      "uniform": {
+        "count": 485,
+        "mean_ms": 41.576,
+        "p50_ms": 30.527,
+        "p90_ms": 71.487,
+        "p99_ms": 120.191,
+        "p999_ms": 267.519,
+        "max_ms": 267.519
+      }
+    },
+    "pass": true
+  },
+  "first_failing_rate": 629,
+  "step_up_max_rate": 3644,
+  "passed_rates": [
+    2429,
+    3644,
+    479,
+    599
+  ],
+  "failed_rates": [
+    5466,
+    3644,
+    2429,
+    1619,
+    1079,
+    719,
+    659,
+    629
+  ],
+  "extension": {
+    "factor": 1.25,
+    "p99_ceiling_ms": 10000,
+    "steps": 0,
+    "stopped": "ceiling or more than 1% lost"
+  },
+  "max_rate_by_p99_limit_ms": {
+    "1000": 599,
+    "2000": 599,
+    "5000": 659,
+    "10000": 659
+  },
+  "steps": [
+    {
+      "phase": "up",
+      "name": "s00-2429",
+      "rate": 2429,
+      "measured_s": 60,
+      "offered_rate": 2429.001,
+      "throughput": 2424.2166666666662,
+      "scheduled": 145453,
+      "ok": 145453,
+      "failed": 0,
+      "dropped": 0,
+      "unfinished": 0,
+      "failures": {},
+      "p50_ms_max": 27.455,
+      "p99_ms_max": 66.559,
+      "latency": {
+        "count": 145453,
+        "mean_ms": 28.929612947137517,
+        "p50_ms": 27.439,
+        "p90_ms": 37.727,
+        "p99_ms": 66.111,
+        "p999_ms": 102.015,
+        "max_ms": 174.847
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 29181,
+          "mean_ms": 23.585937836263305,
+          "p50_ms": 21.007,
+          "p90_ms": 31.919,
+          "p99_ms": 57.695,
+          "p999_ms": 90.559,
+          "max_ms": 155.007
+        },
+        "uniform": {
+          "count": 116272,
+          "mean_ms": 30.270725024081386,
+          "p50_ms": 28.191,
+          "p90_ms": 38.655,
+          "p99_ms": 67.519,
+          "p999_ms": 103.231,
+          "max_ms": 174.847
+        }
+      },
+      "pass": true,
+      "steps_match": true,
+      "started": "2026-12-09T12:32:37Z",
+      "ended": "2026-12-09T12:34:19Z"
+    },
+    {
+      "phase": "up",
+      "name": "s01-3644",
+      "rate": 3644,
+      "measured_s": 60,
+      "offered_rate": 3644.0009999999997,
+      "throughput": 3641.4,
+      "scheduled": 218484,
+      "ok": 218484,
+      "failed": 0,
+      "dropped": 0,
+      "unfinished": 0,
+      "failures": {},
+      "p50_ms_max": 29.999,
+      "p99_ms_max": 81.663,
+      "latency": {
+        "count": 218484,
+        "mean_ms": 32.558761062594925,
+        "p50_ms": 29.967,
+        "p90_ms": 45.439,
+        "p99_ms": 81.279,
+        "p999_ms": 126.591,
+        "max_ms": 541.183
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 43970,
+          "mean_ms": 24.52341978621791,
+          "p50_ms": 21.631,
+          "p90_ms": 33.791,
+          "p99_ms": 63.039,
+          "p999_ms": 102.399,
+          "max_ms": 541.183
+        },
+        "uniform": {
+          "count": 174514,
+          "mean_ms": 34.583320444205064,
+          "p50_ms": 31.215,
+          "p90_ms": 47.295,
+          "p99_ms": 84.415,
+          "p999_ms": 128.639,
+          "max_ms": 240.383
+        }
+      },
+      "pass": true,
+      "steps_match": true,
+      "started": "2026-12-09T12:34:20Z",
+      "ended": "2026-12-09T12:36:02Z"
+    },
+    {
+      "phase": "up",
+      "name": "s02-5466",
+      "rate": 5466,
+      "measured_s": 60,
+      "offered_rate": 5466,
+      "throughput": 1851.2166666666667,
+      "scheduled": 327978,
+      "ok": 111073,
+      "failed": 27705,
+      "dropped": 189200,
+      "unfinished": 55002,
+      "failures": {
+        "canceled": 27677,
+        "timeout": 28
+      },
+      "p50_ms_max": 32784.383,
+      "p99_ms_max": 90243.071,
+      "latency": {
+        "count": 111073,
+        "mean_ms": 35062.39952521315,
+        "p50_ms": 32571.391,
+        "p90_ms": 64978.943,
+        "p99_ms": 89849.855,
+        "p999_ms": 103743.487,
+        "max_ms": 119078.911
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 172,
+          "mean_ms": 8203.292651162794,
+          "p50_ms": 3997.695,
+          "p90_ms": 24756.223,
+          "p99_ms": 31473.663,
+          "p999_ms": 33013.759,
+          "max_ms": 33013.759
+        },
+        "uniform": {
+          "count": 110901,
+          "mean_ms": 35104.05619541753,
+          "p50_ms": 32620.543,
+          "p90_ms": 64978.943,
+          "p99_ms": 89849.855,
+          "p999_ms": 103743.487,
+          "max_ms": 119078.911
+        }
+      },
+      "pass": false,
+      "steps_match": true,
+      "started": "2026-12-09T12:36:03Z",
+      "ended": "2026-12-09T12:38:46Z"
+    },
+    {
+      "phase": "confirm",
+      "name": "c0-3644",
+      "rate": 3644,
+      "measured_s": 600,
+      "offered_rate": 3644.0009999999997,
+      "throughput": 1649.1883333333335,
+      "scheduled": 2183062,
+      "ok": 989513,
+      "failed": 248082,
+      "dropped": 945467,
+      "unfinished": 97812,
+      "failures": {
+        "canceled": 97542,
+        "timeout": 150540
+      },
+      "p50_ms_max": 11075.583,
+      "p99_ms_max": 125239.295,
+      "latency": {
+        "count": 989513,
+        "mean_ms": 24069.344615389575,
+        "p50_ms": 11042.815,
+        "p90_ms": 64258.047,
+        "p99_ms": 124911.615,
+        "p999_ms": 182583.295,
+        "max_ms": 297533.439
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 130,
+          "mean_ms": 44919.78215384615,
+          "p50_ms": 34734.079,
+          "p90_ms": 99614.719,
+          "p99_ms": 145489.919,
+          "p999_ms": 153616.383,
+          "max_ms": 153616.383
+        },
+        "uniform": {
+          "count": 989383,
+          "mean_ms": 24066.604971712597,
+          "p50_ms": 11042.815,
+          "p90_ms": 64258.047,
+          "p99_ms": 124911.615,
+          "p999_ms": 182583.295,
+          "max_ms": 297533.439
+        }
+      },
+      "pass": false,
+      "steps_match": true,
+      "started": "2026-12-09T12:40:34Z",
+      "ended": "2026-12-09T12:52:19Z"
+    },
+    {
+      "phase": "confirm",
+      "name": "c1-2429",
+      "rate": 2429,
+      "measured_s": 600,
+      "offered_rate": 2429.001,
+      "throughput": 1656.1799999999998,
+      "scheduled": 1454765,
+      "ok": 993708,
+      "failed": 242668,
+      "dropped": 218389,
+      "unfinished": 95450,
+      "failures": {
+        "canceled": 95099,
+        "timeout": 147569
+      },
+      "p50_ms_max": 10100.735,
+      "p99_ms_max": 108134.399,
+      "latency": {
+        "count": 993708,
+        "mean_ms": 20118.73811865865,
+        "p50_ms": 10067.967,
+        "p90_ms": 54755.327,
+        "p99_ms": 107937.791,
+        "p999_ms": 158859.263,
+        "max_ms": 290455.551
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 5543,
+          "mean_ms": 12806.633089662631,
+          "p50_ms": 2789.375,
+          "p90_ms": 42991.615,
+          "p99_ms": 82378.751,
+          "p999_ms": 123011.071,
+          "max_ms": 181141.503
+        },
+        "uniform": {
+          "count": 988165,
+          "mean_ms": 20159.754546254902,
+          "p50_ms": 10084.351,
+          "p90_ms": 54820.863,
+          "p99_ms": 108068.863,
+          "p999_ms": 159121.407,
+          "max_ms": 290455.551
+        }
+      },
+      "pass": false,
+      "steps_match": true,
+      "started": "2026-12-09T12:54:07Z",
+      "ended": "2026-12-09T13:05:53Z"
+    },
+    {
+      "phase": "confirm",
+      "name": "c2-1619",
+      "rate": 1619,
+      "measured_s": 600,
+      "offered_rate": 1619.0010000000002,
+      "throughput": 1305.835,
+      "scheduled": 970657,
+      "ok": 783501,
+      "failed": 187156,
+      "dropped": 0,
+      "unfinished": 77620,
+      "failures": {
+        "canceled": 77367,
+        "timeout": 109789
+      },
+      "p50_ms_max": 6377.471,
+      "p99_ms_max": 68091.903,
+      "latency": {
+        "count": 783501,
+        "mean_ms": 11215.46336955282,
+        "p50_ms": 6373.375,
+        "p90_ms": 27967.487,
+        "p99_ms": 68091.903,
+        "p999_ms": 107151.359,
+        "max_ms": 243531.775
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 7731,
+          "mean_ms": 1824.677678954857,
+          "p50_ms": 152.959,
+          "p90_ms": 3133.439,
+          "p99_ms": 31293.439,
+          "p999_ms": 61276.159,
+          "max_ms": 104202.239
+        },
+        "uniform": {
+          "count": 775770,
+          "mean_ms": 11309.048019866732,
+          "p50_ms": 6406.143,
+          "p90_ms": 28196.863,
+          "p99_ms": 68157.439,
+          "p999_ms": 107347.967,
+          "max_ms": 243531.775
+        }
+      },
+      "pass": false,
+      "steps_match": true,
+      "started": "2026-12-09T13:07:40Z",
+      "ended": "2026-12-09T13:19:26Z"
+    },
+    {
+      "phase": "confirm",
+      "name": "c3-1079",
+      "rate": 1079,
+      "measured_s": 600,
+      "offered_rate": 1079.001,
+      "throughput": 939.86,
+      "scheduled": 646676,
+      "ok": 563916,
+      "failed": 82760,
+      "dropped": 0,
+      "unfinished": 50184,
+      "failures": {
+        "canceled": 50013,
+        "timeout": 32747
+      },
+      "p50_ms_max": 5840.895,
+      "p99_ms_max": 21135.359,
+      "latency": {
+        "count": 563916,
+        "mean_ms": 5721.333254917393,
+        "p50_ms": 5840.895,
+        "p90_ms": 9879.551,
+        "p99_ms": 21102.591,
+        "p999_ms": 35586.047,
+        "max_ms": 75169.791
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 46891,
+          "mean_ms": 296.00673203813085,
+          "p50_ms": 100.031,
+          "p90_ms": 505.855,
+          "p99_ms": 4030.463,
+          "p999_ms": 13271.039,
+          "max_ms": 60686.335
+        },
+        "uniform": {
+          "count": 517025,
+          "mean_ms": 6213.377132842684,
+          "p50_ms": 5926.911,
+          "p90_ms": 10149.887,
+          "p99_ms": 21331.967,
+          "p999_ms": 36012.031,
+          "max_ms": 75169.791
+        }
+      },
+      "pass": false,
+      "steps_match": true,
+      "started": "2026-12-09T13:21:14Z",
+      "ended": "2026-12-09T13:33:00Z"
+    },
+    {
+      "phase": "confirm",
+      "name": "c4-719",
+      "rate": 719,
+      "measured_s": 600,
+      "offered_rate": 719.001,
+      "throughput": 689.96,
+      "scheduled": 431047,
+      "ok": 413976,
+      "failed": 17071,
+      "dropped": 0,
+      "unfinished": 16133,
+      "failures": {
+        "canceled": 16101,
+        "timeout": 970
+      },
+      "p50_ms_max": 306.431,
+      "p99_ms_max": 10657.791,
+      "latency": {
+        "count": 413976,
+        "mean_ms": 1392.7675278276993,
+        "p50_ms": 304.383,
+        "p90_ms": 5808.127,
+        "p99_ms": 10649.599,
+        "p999_ms": 17514.495,
+        "max_ms": 109641.727
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 69442,
+          "mean_ms": 82.21905244664616,
+          "p50_ms": 29.983,
+          "p90_ms": 77.695,
+          "p99_ms": 327.679,
+          "p999_ms": 11362.303,
+          "max_ms": 109641.727
+        },
+        "uniform": {
+          "count": 344534,
+          "mean_ms": 1656.9130322696765,
+          "p50_ms": 437.759,
+          "p90_ms": 6012.927,
+          "p99_ms": 10838.015,
+          "p999_ms": 17727.487,
+          "max_ms": 40042.495
+        }
+      },
+      "pass": false,
+      "steps_match": true,
+      "started": "2026-12-09T13:34:48Z",
+      "ended": "2026-12-09T13:46:33Z"
+    },
+    {
+      "phase": "confirm",
+      "name": "c5-479",
+      "rate": 479,
+      "measured_s": 600,
+      "offered_rate": 479.001,
+      "throughput": 478.385,
+      "scheduled": 287031,
+      "ok": 287031,
+      "failed": 0,
+      "dropped": 0,
+      "unfinished": 0,
+      "failures": {},
+      "p50_ms_max": 47.231,
+      "p99_ms_max": 138.495,
+      "latency": {
+        "count": 287031,
+        "mean_ms": 53.152338667252046,
+        "p50_ms": 47.199,
+        "p90_ms": 87.231,
+        "p99_ms": 137.727,
+        "p999_ms": 242.431,
+        "max_ms": 562.175
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 57560,
+          "mean_ms": 29.612135024322455,
+          "p50_ms": 22.511,
+          "p90_ms": 53.567,
+          "p99_ms": 72.703,
+          "p999_ms": 154.111,
+          "max_ms": 419.071
+        },
+        "uniform": {
+          "count": 229471,
+          "mean_ms": 59.05711147813876,
+          "p50_ms": 52.607,
+          "p90_ms": 91.519,
+          "p99_ms": 142.719,
+          "p999_ms": 254.591,
+          "max_ms": 562.175
+        }
+      },
+      "pass": true,
+      "steps_match": true,
+      "started": "2026-12-09T13:48:21Z",
+      "ended": "2026-12-09T13:59:07Z"
+    },
+    {
+      "phase": "bisect",
+      "name": "b1-599",
+      "rate": 599,
+      "measured_s": 600,
+      "offered_rate": 599.001,
+      "throughput": 598.35,
+      "scheduled": 359010,
+      "ok": 359010,
+      "failed": 0,
+      "dropped": 0,
+      "unfinished": 0,
+      "failures": {},
+      "p50_ms_max": 47.167,
+      "p99_ms_max": 214.911,
+      "latency": {
+        "count": 359010,
+        "mean_ms": 57.32911467647148,
+        "p50_ms": 47.135,
+        "p90_ms": 93.887,
+        "p99_ms": 213.119,
+        "p999_ms": 921.087,
+        "max_ms": 10149.887
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 72126,
+          "mean_ms": 27.913241771344744,
+          "p50_ms": 21.567,
+          "p90_ms": 42.815,
+          "p99_ms": 72.319,
+          "p999_ms": 547.839,
+          "max_ms": 1801.215
+        },
+        "uniform": {
+          "count": 286884,
+          "mean_ms": 64.72460989110574,
+          "p50_ms": 52.607,
+          "p90_ms": 100.863,
+          "p99_ms": 226.687,
+          "p999_ms": 973.823,
+          "max_ms": 10149.887
+        }
+      },
+      "pass": true,
+      "steps_match": true,
+      "started": "2026-12-09T14:00:55Z",
+      "ended": "2026-12-09T14:11:40Z"
+    },
+    {
+      "phase": "bisect",
+      "name": "b2-659",
+      "rate": 659,
+      "measured_s": 600,
+      "offered_rate": 659.001,
+      "throughput": 658.3716666666667,
+      "scheduled": 395023,
+      "ok": 395023,
+      "failed": 0,
+      "dropped": 0,
+      "unfinished": 0,
+      "failures": {},
+      "p50_ms_max": 48.895,
+      "p99_ms_max": 2379.775,
+      "latency": {
+        "count": 395023,
+        "mean_ms": 102.13132669237028,
+        "p50_ms": 48.799,
+        "p90_ms": 113.407,
+        "p99_ms": 2349.055,
+        "p999_ms": 3024.895,
+        "max_ms": 3796.991
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 79301,
+          "mean_ms": 25.548444281913206,
+          "p50_ms": 21.007,
+          "p90_ms": 35.935,
+          "p99_ms": 66.047,
+          "p999_ms": 319.231,
+          "max_ms": 1989.631
+        },
+        "uniform": {
+          "count": 315722,
+          "mean_ms": 121.36691736401053,
+          "p50_ms": 54.879,
+          "p90_ms": 129.215,
+          "p99_ms": 2490.367,
+          "p999_ms": 3065.855,
+          "max_ms": 3796.991
+        }
+      },
+      "pass": false,
+      "steps_match": true,
+      "started": "2026-12-09T14:13:28Z",
+      "ended": "2026-12-09T14:24:13Z"
+    },
+    {
+      "phase": "bisect",
+      "name": "b3-629",
+      "rate": 629,
+      "measured_s": 600,
+      "offered_rate": 629.001,
+      "throughput": 628.425,
+      "scheduled": 377055,
+      "ok": 377055,
+      "failed": 0,
+      "dropped": 0,
+      "unfinished": 0,
+      "failures": {},
+      "p50_ms_max": 53.439,
+      "p99_ms_max": 4032.511,
+      "latency": {
+        "count": 377055,
+        "mean_ms": 173.21883984034153,
+        "p50_ms": 53.311,
+        "p90_ms": 138.879,
+        "p99_ms": 4016.127,
+        "p999_ms": 4923.391,
+        "max_ms": 5836.799
+      },
+      "latency_by_class": {
+        "hot": {
+          "count": 75702,
+          "mean_ms": 49.068631845922205,
+          "p50_ms": 21.375,
+          "p90_ms": 42.271,
+          "p99_ms": 747.007,
+          "p999_ms": 3418.111,
+          "max_ms": 4526.079
+        },
+        "uniform": {
+          "count": 301353,
+          "mean_ms": 204.40624811433756,
+          "p50_ms": 60.575,
+          "p90_ms": 162.047,
+          "p99_ms": 4177.919,
+          "p999_ms": 4972.543,
+          "max_ms": 5836.799
+        }
+      },
+      "pass": false,
+      "steps_match": true,
+      "started": "2026-12-09T14:26:01Z",
+      "ended": "2026-12-09T14:36:47Z"
+    }
+  ],
+  "settles": [
+    {
+      "check": "settle",
+      "method": "server CPU",
+      "idle_cores": 0.15,
+      "limit_cores": 1.15,
+      "last_cores": 0.2,
+      "waited_s": 45,
+      "reached": true
+    },
+    {
+      "check": "settle",
+      "method": "server CPU",
+      "idle_cores": 0.15,
+      "limit_cores": 1.15,
+      "last_cores": 0.23,
+      "waited_s": 45,
+      "reached": true
+    },
+    {
+      "check": "settle",
+      "method": "server CPU",
+      "idle_cores": 0.15,
+      "limit_cores": 1.15,
+      "last_cores": 0.23,
+      "waited_s": 45,
+      "reached": true
+    },
+    {
+      "check": "settle",
+      "method": "server CPU",
+      "idle_cores": 0.15,
+      "limit_cores": 1.15,
+      "last_cores": 0.21,
+      "waited_s": 45,
+      "reached": true
+    },
+    {
+      "check": "settle",
+      "method": "server CPU",
+      "idle_cores": 0.15,
+      "limit_cores": 1.15,
+      "last_cores": 0.25,
+      "waited_s": 45,
+      "reached": true
+    },
+    {
+      "check": "settle",
+      "method": "server CPU",
+      "idle_cores": 0.15,
+      "limit_cores": 1.15,
+      "last_cores": 0.22,
+      "waited_s": 45,
+      "reached": true
+    },
+    {
+      "check": "settle",
+      "method": "server CPU",
+      "idle_cores": 0.15,
+      "limit_cores": 1.15,
+      "last_cores": 0.49,
+      "waited_s": 45,
+      "reached": true
+    },
+    {
+      "check": "settle",
+      "method": "server CPU",
+      "idle_cores": 0.15,
+      "limit_cores": 1.15,
+      "last_cores": 0.42,
+      "waited_s": 45,
+      "reached": true
+    },
+    {
+      "check": "settle",
+      "method": "server CPU",
+      "idle_cores": 0.15,
+      "limit_cores": 1.15,
+      "last_cores": 0.47,
+      "waited_s": 45,
+      "reached": true
+    }
+  ]
+}

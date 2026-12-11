@@ -1,0 +1,97 @@
+# OpenSearch 2.x for Temporal's visibility (TEMPORAL.md §1, §2.1; SETUP.md §4): one pod per services
+# node (pool ${SERVICES_POOL}: `temporal` on 3 nodes, `temporal-services` on 6), 3 pods in 3 AZs, all cluster-manager-eligible data nodes. Security plugin off (parity rule:
+# TLS and auth off on the private network). Data on the profile's disk: the node's NVMe (`local`) or a
+# baseline gp3 volume (`ebs`, SETUP.md §3).
+# temporal.sh fills in ${NS}, ${SERVICES_POOL}, ${OPENSEARCH_IMAGE} and ${OPENSEARCH_STORAGE_CLASS}.
+apiVersion: v1
+kind: Service
+metadata:
+  name: opensearch
+  namespace: ${NS}
+spec:
+  selector: { app: opensearch }
+  ports:
+    - { name: http, port: 9200 }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opensearch-nodes
+  namespace: ${NS}
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: { app: opensearch }
+  ports:
+    - { name: http, port: 9200 }
+    - { name: transport, port: 9300 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: opensearch
+  namespace: ${NS}
+spec:
+  serviceName: opensearch-nodes
+  replicas: 3
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels: { app: opensearch }
+  template:
+    metadata:
+      labels: { app: opensearch }
+    spec:
+      nodeSelector: { bench/pool: ${SERVICES_POOL} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: ${SERVICES_POOL}, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: { app: opensearch }
+      terminationGracePeriodSeconds: 60
+      securityContext: { fsGroup: 1000 }
+      initContainers:
+        # vm.max_map_count ≥ 262144 (OpenSearch docs, "Important settings"). It is a node-level sysctl,
+        # set to 1048575 by the server nodes' user data (SETUP.md §4); this only checks it, so it never
+        # lowers the value Cassandra needs on the same node.
+        - name: max-map-count
+          image: ${OPENSEARCH_IMAGE}
+          command: [sh, -c, "v=$(cat /proc/sys/vm/max_map_count); echo vm.max_map_count=$v; [ \"$v\" -ge 262144 ]"]
+      containers:
+        - name: opensearch
+          image: ${OPENSEARCH_IMAGE}
+          env:
+            - { name: cluster.name, value: temporal-visibility }
+            - name: node.name
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+            - { name: discovery.seed_hosts, value: "opensearch-0.opensearch-nodes,opensearch-1.opensearch-nodes,opensearch-2.opensearch-nodes" }
+            - { name: cluster.initial_cluster_manager_nodes, value: "opensearch-0,opensearch-1,opensearch-2" }
+            - { name: network.host, value: "0.0.0.0" }
+            # Heap 2 GiB, half of the pod ("we recommend half of system RAM")
+            - { name: OPENSEARCH_JAVA_OPTS, value: "-Xms2g -Xmx2g" }
+            # memory lock on (the container's memlock limit is unlimited); open files: 65536 (container default)
+            - { name: bootstrap.memory_lock, value: "true" }
+            - { name: DISABLE_SECURITY_PLUGIN, value: "true" }
+            - { name: DISABLE_INSTALL_DEMO_CONFIG, value: "true" }
+          ports:
+            - { name: http, containerPort: 9200 }
+            - { name: transport, containerPort: 9300 }
+          readinessProbe:
+            httpGet: { path: "/_cluster/health?local=true", port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "1", memory: 4Gi }
+            limits: { memory: 4Gi }
+          volumeMounts:
+            - { name: data, mountPath: /usr/share/opensearch/data }
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: ${OPENSEARCH_STORAGE_CLASS}
+        resources:
+          requests: { storage: 100Gi }

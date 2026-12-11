@@ -1,0 +1,54 @@
+# Fault agent (WORKLOAD.md §11–§12): one idle pod per server and app node, through which the orchestrator
+# injects F1's container kills and F2's node outages with `kubectl exec`. The scripts are baked into
+# the harness image (/bench/setup/fault). Rendered with envsubst '${HARNESS_IMAGE} ${STACK}' and applied by the
+# orchestrator for the F runs of one stack, then deleted: one DaemonSet per stack, on that stack's nodes only, so
+# concurrent batches of other stacks never see it.
+#
+# Privileged, with the host's PID and network namespaces: the scripts act on the host (nsenter -t 1),
+# where they see every container's cgroup, the host's iptables, systemd and the kubelet. The pod does
+# nothing until it is exec'd into; it requests almost nothing, and it runs alike on every system's nodes
+# (server, apps and loadgen pools of the stack).
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: bench-fault-${STACK}
+  namespace: bench
+  labels:
+    app: bench-fault
+    bench/stack: ${STACK}
+spec:
+  selector:
+    matchLabels:
+      app: bench-fault
+      bench/stack: ${STACK}
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 100% }
+  template:
+    metadata:
+      labels:
+        app: bench-fault
+        bench/stack: ${STACK}
+    spec:
+      hostPID: true
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 2
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - { key: bench/stack, operator: In, values: ["${STACK}"] }
+      tolerations:
+        - { key: bench/pool, operator: Exists, effect: NoSchedule }
+      containers:
+        - name: agent
+          image: ${HARNESS_IMAGE}
+          command: ["sh", "-c", "trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $!; done"]
+          securityContext:
+            privileged: true
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 128Mi }

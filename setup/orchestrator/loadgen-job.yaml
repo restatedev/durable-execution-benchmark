@@ -1,0 +1,63 @@
+# One load generator step: an Indexed Job with one pod per load generator node of the stack (loadgen-${STACK}). Each pod runs an
+# optional pre-command, then loadgen with the step's arguments plus --instance i<index> and --out /out,
+# then uploads /out to the step's S3 prefix whatever loadgen's exit code, and exits with that code.
+# Rendered (envsubst with an explicit variable list) and applied by orchestrate.sh.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${JOB_NAME}
+  namespace: bench
+  labels:
+    app: loadgen
+    bench/batch: "${BATCH_ID}"
+    bench/stack: "${STACK}"
+spec:
+  completionMode: Indexed
+  completions: ${INSTANCES}
+  parallelism: ${INSTANCES}
+  backoffLimitPerIndex: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: loadgen
+        job: ${JOB_NAME}
+    spec:
+      serviceAccountName: loadgen
+      restartPolicy: Never
+      # Over HTTP/1.1 every request in flight holds a connection, so the default range (32768–60999) caps an
+      # instance at about 28,000 in flight; overloaded steps of Restate and DBOS reach that. A safe sysctl.
+      securityContext:
+        sysctls: [{ name: net.ipv4.ip_local_port_range, value: "1024 65535" }]
+      nodeSelector: { bench/pool: loadgen-${STACK} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: loadgen-${STACK}, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: { job: ${JOB_NAME} }
+      containers:
+        - name: loadgen
+          image: ${HARNESS_IMAGE}
+          command:
+            - bash
+            - -c
+            - |
+              set -u
+              i="i${JOB_COMPLETION_INDEX}"
+              mkdir -p /out /in
+              ${PRE_CMD}
+              eval "args=(${LG_ARGS})"
+              loadgen "${args[@]}" --instance "$i" --out /out 2>&1 | tee /out/loadgen.log
+              rc=${PIPESTATUS[0]}
+              echo "$rc" >/out/exit-code
+              aws s3 cp --recursive --only-show-errors /out "s3://${RESULTS_BUCKET}/${DEST}/$i/"
+              exit "$rc"
+          env:
+            - { name: AWS_REGION, value: "${AWS_REGION}" }
+            - { name: GOMEMLIMIT, value: "11GiB" }
+          resources:
+            requests: { cpu: "6", memory: 12Gi }
+            limits: { memory: 14Gi }

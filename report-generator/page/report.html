@@ -1,0 +1,110 @@
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/*__CSS__*/
+</style>
+
+<div id="tip" hidden></div>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="stamp" id="stamp"><span>Data as of <b id="asof"></b></span></div>
+    <div class="status" id="status"></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#perf">Throughput &amp; latency</a>
+      <a href="#stability">Stability</a>
+      <a href="#failover">Failover</a>
+    </nav>
+    <div class="keys" id="keys"></div>
+  </div>
+</div>
+
+<main>
+<!-- ======================= 1. THROUGHPUT AND LATENCY (W1–W4 and A1) ======================= -->
+<section class="sec" id="perf">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">01</span>
+      <h2>Throughput and latency</h2>
+      <p>The run matrix: every workload at low load, a max search, and high load at 75% of each system's own max. Rates are totals over all three load generators, in workflows/s with the steps/s they run (activities/s for Temporal); A1 in actor updates/s. W1–W4 are the workflow latency and scalability tests (W1 inline steps, W2 activities, W3 parallel steps, W4 sub-workflows), A1 the stateful actor test.</p>
+    </div>
+
+    <div class="sub knee" id="knee">
+      <h3>How a max is found</h3>
+      <div class="two">
+        <div class="prose small muted" id="knee-text">
+          <p>Each workload's max is the knee of its latency–throughput curve: the highest rate a system sustains while its tail latency stays within a limit. A search finds it on one system state, from one reset, with a quiet check before every step. Latency counts from each request's <em>scheduled</em> send time, so queueing in the load generator and retries are included.</p>
+          <p><b style="color:var(--ink)">The limit.</b> A reference step at 10 workflows/s (30 to 240 steps/s by workload; A1: 10 actor updates/s), 60 s measured, sets the search's p99 limit: max(1 s, 10 × its p50). Each system is judged against ten times its own unloaded latency, and never against less than 1 s.</p>
+          <p><b style="color:var(--ink)">The search.</b> The ramp starts at a rate that should pass and steps up ×1.5, 60 s measured per step, until a step fails. The highest passing ramp rate is then held for 10 minutes; if it fails, held steps go down ×1/1.5 until one passes. Three held bisection steps follow, each at the midpoint between the highest held pass and the lowest failure. The max is the highest rate that passed a held step, so each max is known to within about 6%.</p>
+          <p><b style="color:var(--ink)">Pass or fail.</b> A step passes when at least 99% of its scheduled requests succeed, none fails, is dropped or is left unfinished, and p99 is within the limit.</p>
+          <p><b style="color:var(--ink)">Above the max,</b> extension steps (×1.25, 60 s) go on until p99 passes 10 s or more than 1% of the requests are lost. They show the shape of the knee and don't change the max. Above each max, the latency charts and tables show only the three failed steps with the lowest rates; a 60 s step that passed above the max isn't shown, because it never held for 10 minutes. The step-by-step chart shows every step.</p>
+          <p><b style="color:var(--ink)">Low and high points.</b> Each workload also runs a low point (100 workflows/s; A1: 100 actor updates/s) and a high point (75% of the system's own max), 5 minutes each from a reset system. A point that misses the pass criteria with the search's limit is marked <b class="flag">FAILED</b>, even where a higher rate passed.</p>
+        </div>
+        <figure class="panel" id="ladder-fig"></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Maximum throughput</h3>
+      <p class="prose small muted">The highest rate that passed its search, on a log scale (each panel can switch to linear); each cell gives the max with the steps/s it runs below it (activities/s for Temporal), A1 in actor updates/s. A max is only meaningful with its p99 limit: 1 s unless the system's own reference latency puts it higher, shown under the number. A ring around a marker means the max was held for minutes.</p>
+      <div class="pair" id="ov-max"></div>
+    </div>
+
+    <div class="sub">
+      <h3>Latency at low and high load</h3>
+      <p class="small muted" style="max-width:70ch">p50 (marker) to p99 (end of the bar) per system, log scale. Hollow and thin: low load, the same rate for every system. Filled and thick: high load, 75% of that system's own max, so the absolute rates differ. A low point above a system's max shows up as latency in minutes. A point marked <b class="flag">FAILED</b> missed the pass criteria.</p>
+      <div class="legend" id="ov-lat-legend"></div>
+      <div class="pair" id="ov-lat"></div>
+    </div>
+
+    <div id="workloads"></div>
+  </div>
+</section>
+
+<!-- ======================= 2. STABILITY (S2–S4) ======================= -->
+<section class="sec" id="stability">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">02</span>
+      <h2>Stability under changing load</h2>
+      <p>Load-shape tests. S2 runs W4 (8 remote sub-workflows of 3 steps); S3 and S4 run timed W1b (10 sequential steps). Every percentage refers to the max of the workload the test runs, on the same system and storage profile.</p>
+    </div>
+    <div id="stab"></div>
+  </div>
+</section>
+
+<!-- ======================= 3. FAILOVER (F1, F2) ======================= -->
+<section class="sec" id="failover">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">03</span>
+      <h2>Failover</h2>
+      <p>Faults injected under load on W4 at 50% of max, at a fixed time after the measured phase starts. Failure-detection timeouts stay at each system's defaults.</p>
+    </div>
+    <div id="fail"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="eyebrow">Provenance</div>
+    <p style="max-width:90ch" id="provenance"></p>
+  </div>
+</footer>
+
+<script id="bench-data" type="application/json">/*__DATA__*/</script>
+<script id="bench-notes" type="application/json">/*__NOTES__*/</script>
+<script>
+/*__JS__*/
+</script>

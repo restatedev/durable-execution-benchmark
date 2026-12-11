@@ -1,0 +1,15 @@
+[
+  {
+    "fault": "node-outage",
+    "node": "ip-10-42-9-212.ec2.internal",
+    "zone": "use1-az1",
+    "cut_at_epoch": 1796790086.131,
+    "restore_after_s": 3120,
+    "pods": [
+      "postgres-0"
+    ],
+    "containers": [
+      "containerd://c026b12615aa07d47f94bfb0eca0345c212145145cfe28dead6a623ec7ab40ae"
+    ]
+  }
+]

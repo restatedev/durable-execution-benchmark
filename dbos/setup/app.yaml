@@ -1,0 +1,155 @@
+# DBOS app pods (DBOS.md §1, SETUP.md §4): StatefulSets on the stack's 3 app nodes (apps-${STACK}), 18 pods × 2 vCPU / 4 GiB
+# (6 per node), each running 2 Node.js processes (NODE_PROCESSES, node:cluster). The executor ID of
+# process k is `<pod name>-<k>`, stable across restarts (no Conductor: DBOS.md §1).
+#   dbos-app     HTTP for W1–W4 and A1 (Service dbos-app); dequeues no queue (DBOS_LISTEN_QUEUES empty), in both layouts
+#   dbos-branch  dequeues only queue `branch`: W4's children and W2a/W2b's steps; scaled to 0 except in W2a, W2b, W4
+# W2a, W2b and W4 split the same 18 pods into 6 parent pods and 12 branch pods.
+# A process polls only the queues its workflows use (DBOS.md §1).
+# dbos.sh fills in ${APP_IMAGE} (dbos/, pinned by digest), ${APP_REPLICAS}, ${BRANCH_REPLICAS} and ${STACK}.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dbos-app
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: dbos-app
+  namespace: dbos-app
+spec:
+  serviceName: dbos-app
+  replicas: ${APP_REPLICAS}
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels: { app: dbos-app }
+  template:
+    metadata:
+      labels:
+        app: dbos-app
+        bench/app: dbos
+    spec:
+      nodeSelector: { bench/pool: apps-${STACK} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: apps-${STACK}, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: { app: dbos-app }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: ${APP_IMAGE}
+          env:
+            - { name: DBOS_SYSTEM_DATABASE_URL, value: "postgresql://postgres:dbos@postgres.dbos.svc.cluster.local:5432/bench_dbos_sys" }
+            - { name: DBOS_DATABASE_URL, value: "postgresql://postgres:dbos@postgres.dbos.svc.cluster.local:5432/bench" }
+            - { name: DBOS_LISTEN_QUEUES, value: "" }
+            # 2 Node.js processes (node:cluster), each its own DBOS executor, per 2-vCPU pod
+            - { name: NODE_PROCESSES, value: "2" }
+            # F1 (WORKLOAD.md §11): step counters that survive a SIGKILL, one file per process ("": off; orchestrate.sh)
+            - { name: STEP_COUNTER_DIR, value: "${STEP_COUNTER_DIR}" }
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+          ports:
+            - { name: http, containerPort: 3000 }
+            - { name: metrics, containerPort: 9464 }
+          # ready once DBOS.launch has finished and the HTTP server listens (DBOS.md §1)
+          readinessProbe:
+            tcpSocket: { port: http }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "2", memory: 4Gi }
+            limits: { cpu: "2", memory: 4Gi }
+          volumeMounts:
+            - { name: counters, mountPath: /counters }
+      volumes:
+        - name: counters
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: dbos-branch
+  namespace: dbos-app
+spec:
+  serviceName: dbos-branch
+  replicas: ${BRANCH_REPLICAS}
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels: { app: dbos-branch }
+  template:
+    metadata:
+      labels:
+        app: dbos-branch
+        bench/app: dbos
+    spec:
+      nodeSelector: { bench/pool: apps-${STACK} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: apps-${STACK}, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: { app: dbos-branch }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: ${APP_IMAGE}
+          env:
+            - { name: DBOS_SYSTEM_DATABASE_URL, value: "postgresql://postgres:dbos@postgres.dbos.svc.cluster.local:5432/bench_dbos_sys" }
+            - { name: DBOS_DATABASE_URL, value: "postgresql://postgres:dbos@postgres.dbos.svc.cluster.local:5432/bench" }
+            - { name: DBOS_LISTEN_QUEUES, value: branch }
+            - { name: NODE_PROCESSES, value: "2" }
+            # F1 (WORKLOAD.md §11): step counters that survive a SIGKILL, one file per process ("": off; orchestrate.sh)
+            - { name: STEP_COUNTER_DIR, value: "${STEP_COUNTER_DIR}" }
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+          ports:
+            - { name: http, containerPort: 3000 }
+            - { name: metrics, containerPort: 9464 }
+          readinessProbe:
+            tcpSocket: { port: http }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "2", memory: 4Gi }
+            limits: { cpu: "2", memory: 4Gi }
+          volumeMounts:
+            - { name: counters, mountPath: /counters }
+      volumes:
+        - name: counters
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dbos-app
+  namespace: dbos-app
+spec:
+  selector: { app: dbos-app }
+  ports:
+    - { name: http, port: 3000, targetPort: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dbos-branch
+  namespace: dbos-app
+spec:
+  clusterIP: None
+  selector: { app: dbos-branch }
+  ports:
+    - { name: http, port: 3000, targetPort: http }
+---
+# Prometheus scrapes the app pods (port 9464).
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: dbos-app
+  namespace: dbos-app
+spec:
+  selector:
+    matchLabels: { bench/app: dbos }
+  podMetricsEndpoints:
+    - { port: metrics, path: /metrics }

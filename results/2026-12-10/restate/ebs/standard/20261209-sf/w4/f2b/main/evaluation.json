@@ -1,0 +1,86 @@
+{
+  "unfinished": 0,
+  "phases": [
+    {
+      "name": "step1",
+      "offered_rate": 1388.001,
+      "start": "2026-12-09T18:03:24.930634447Z",
+      "end": "2026-12-09T18:08:25.254852646Z",
+      "scheduled": 415991,
+      "ok": 415991,
+      "failed": 0,
+      "dropped": 0,
+      "retries": 20,
+      "reattaches": 75,
+      "throughput": 1386.6366666666668,
+      "failures": {},
+      "attempt_errors": {
+        "conn": 20
+      },
+      "latency": {
+        "count": 415991,
+        "mean_ms": 6.001691490921683,
+        "p50_ms": 3.009,
+        "p90_ms": 4.639,
+        "p99_ms": 7.591,
+        "p999_ms": 13.239,
+        "max_ms": 12083.199
+      },
+      "latency_by_class": null,
+      "p99_ms_max": 7.715,
+      "pass": true
+    },
+    {
+      "name": "step2",
+      "offered_rate": 1388.001,
+      "start": "2026-12-09T18:08:24.930634447Z",
+      "end": "2026-12-09T18:28:25.254852646Z",
+      "scheduled": 1662729,
+      "ok": 1662729,
+      "failed": 0,
+      "dropped": 0,
+      "retries": 4615,
+      "reattaches": 792,
+      "throughput": 1385.6074999999998,
+      "failures": {},
+      "attempt_errors": {
+        "conn": 4615
+      },
+      "latency": {
+        "count": 1662729,
+        "mean_ms": 38.687285374225155,
+        "p50_ms": 7.907,
+        "p90_ms": 48.959,
+        "p99_ms": 98.367,
+        "p999_ms": 8097.791,
+        "max_ms": 12107.775
+      },
+      "latency_by_class": null,
+      "p99_ms_max": 99.071,
+      "pass": true
+    }
+  ],
+  "ok_all_phases": 2161828,
+  "p99_limit_ms": 1000,
+  "started": "2026-12-09T18:02:24Z",
+  "ended": "2026-12-09T18:28:35Z",
+  "step_executions": 51883895,
+  "step_executions_expected": 51883872,
+  "steps_match": false,
+  "loadgen": {
+    "cpu_max_cores": 0.1,
+    "node_cores": 8,
+    "cpu_share": 0.01,
+    "send_lag_p99_ms": 1.046,
+    "send_lag_max_ms": 3.855,
+    "saturated_anytime": false,
+    "behind_at": "2026-12-09T18:08:25Z",
+    "before_behind": {
+      "cpu_max_cores": 0.09,
+      "cpu_share": 0.01,
+      "lag_onset": null
+    },
+    "saturated": false,
+    "rule": "before the system fell behind (2026-12-08)"
+  }
+}

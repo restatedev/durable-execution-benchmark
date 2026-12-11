@@ -1,0 +1,9 @@
+{
+  "system": "restate",
+  "entities_checked": 995967,
+  "counters_checked": 9959670,
+  "exact": 9959670,
+  "within_unknown": 0,
+  "mismatches": 0,
+  "ok": true
+}

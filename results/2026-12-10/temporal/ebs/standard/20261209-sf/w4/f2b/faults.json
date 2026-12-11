@@ -1,0 +1,25 @@
+[
+  {
+    "fault": "node-outage",
+    "node": "ip-10-42-2-68.ec2.internal",
+    "zone": "use1-az1",
+    "cut_at_epoch": 1796845440.731,
+    "restore_after_s": 3120,
+    "pods": [
+      "cassandra-1",
+      "opensearch-0",
+      "temporal-frontend-cffd8dd9f-cnnc9",
+      "temporal-history-548cc8b547-dvslj",
+      "temporal-matching-7879655645-4j772",
+      "temporal-worker-8994f9846-l2jvb"
+    ],
+    "containers": [
+      "containerd://cee5b44c543683cc5cb1939171ef9a65d604ffd9118496931d42ec8ef73587b6",
+      "containerd://ecf1e9b0beca9a5b2d0e8da2f0b65b865355f6fb6be27577e8016ddd8b1e2239",
+      "containerd://95b38af388b0578add68fd04210a5057e237adb34aa1acc43663903ebc91e06f",
+      "containerd://d117cb51da5efe5a63ac534c076ffef32b4b919398937b043a1d120650e61b26",
+      "containerd://77b6e525ec495e2739a3dbad1ebdc8babea197e6b714f9547fccdc1fc9c63cb3",
+      "containerd://2307eb492c479376f2766e9d7259d1f7852e3375bd79ea369dbdd8ba210b0628"
+    ]
+  }
+]

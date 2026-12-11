@@ -1,0 +1,235 @@
+{
+  "run_id": "20261209-s3a-w1b-s3",
+  "window_s": 1800,
+  "slow_s": [
+    300,
+    600
+  ],
+  "phases": [
+    {
+      "name": "warmup",
+      "kind": "warmup",
+      "measured": false,
+      "start": "2026-12-09T20:04:07.894639829Z",
+      "end": "2026-12-09T20:05:07.949652999Z",
+      "scheduled": 7233,
+      "completed": 7233,
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "failed_by_reason": {},
+      "not_accepted_by_cause": {},
+      "not_accepted_collected": {},
+      "completed_slower_than": {},
+      "share": {
+        "failed": 0,
+        "not_accepted": 0,
+        "not_completed": 0,
+        "slower_than_300s": 0,
+        "slower_than_600s": 0
+      },
+      "completion_ms": {
+        "p50": 280,
+        "p90": 354,
+        "p99": 831,
+        "p999": 1762,
+        "max": 1871
+      },
+      "start_delay_ms": {
+        "p50": 29,
+        "p90": 33,
+        "p99": 64,
+        "p999": 89,
+        "max": 135
+      },
+      "execution_ms": {
+        "p50": 250,
+        "p90": 322,
+        "p99": 801,
+        "p999": 1729,
+        "max": 1842
+      }
+    },
+    {
+      "name": "step1",
+      "kind": "measured",
+      "measured": true,
+      "start": "2026-12-09T20:05:07.894639829Z",
+      "end": "2026-12-09T20:10:07.949652999Z",
+      "scheduled": 36759,
+      "completed": 36759,
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "failed_by_reason": {},
+      "not_accepted_by_cause": {},
+      "not_accepted_collected": {},
+      "completed_slower_than": {},
+      "share": {
+        "failed": 0,
+        "not_accepted": 0,
+        "not_completed": 0,
+        "slower_than_300s": 0,
+        "slower_than_600s": 0
+      },
+      "completion_ms": {
+        "p50": 279,
+        "p90": 341,
+        "p99": 702,
+        "p999": 1758,
+        "max": 2040
+      },
+      "start_delay_ms": {
+        "p50": 29,
+        "p90": 33,
+        "p99": 48,
+        "p999": 75,
+        "max": 318
+      },
+      "execution_ms": {
+        "p50": 249,
+        "p90": 309,
+        "p99": 668,
+        "p999": 1732,
+        "max": 2000
+      }
+    },
+    {
+      "name": "step2",
+      "kind": "measured",
+      "measured": true,
+      "start": "2026-12-09T20:10:07.894639829Z",
+      "end": "2026-12-09T20:20:07.949652999Z",
+      "scheduled": 366137,
+      "completed": 366137,
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "failed_by_reason": {},
+      "not_accepted_by_cause": {},
+      "not_accepted_collected": {},
+      "completed_slower_than": {
+        "300": 10345
+      },
+      "share": {
+        "failed": 0,
+        "not_accepted": 0,
+        "not_completed": 0,
+        "slower_than_300s": 0.028254451202691887,
+        "slower_than_600s": 0
+      },
+      "completion_ms": {
+        "p50": 129916,
+        "p90": 262758,
+        "p99": 311762,
+        "p999": 324118,
+        "max": 346858
+      },
+      "start_delay_ms": {
+        "p50": 123944,
+        "p90": 257020,
+        "p99": 305722,
+        "p999": 314020,
+        "max": 317023
+      },
+      "execution_ms": {
+        "p50": 3964,
+        "p90": 11121,
+        "p99": 24138,
+        "p999": 39821,
+        "max": 91965
+      }
+    },
+    {
+      "name": "step3",
+      "kind": "measured",
+      "measured": true,
+      "start": "2026-12-09T20:20:07.894639829Z",
+      "end": "2026-12-09T20:35:07.949652999Z",
+      "scheduled": 109617,
+      "completed": 109617,
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "failed_by_reason": {},
+      "not_accepted_by_cause": {},
+      "not_accepted_collected": {},
+      "completed_slower_than": {
+        "300": 1673
+      },
+      "share": {
+        "failed": 0,
+        "not_accepted": 0,
+        "not_completed": 0,
+        "slower_than_300s": 0.015262231223259166,
+        "slower_than_600s": 0
+      },
+      "completion_ms": {
+        "p50": 382,
+        "p90": 230406,
+        "p99": 306718,
+        "p999": 321462,
+        "max": 345382
+      },
+      "start_delay_ms": {
+        "p50": 37,
+        "p90": 224504,
+        "p99": 300875,
+        "p999": 313490,
+        "max": 316370
+      },
+      "execution_ms": {
+        "p50": 346,
+        "p90": 7221,
+        "p99": 20521,
+        "p999": 34990,
+        "max": 46597
+      }
+    }
+  ],
+  "measured": {
+    "name": "measured",
+    "measured": true,
+    "start": "2026-12-09T20:05:07.894639829Z",
+    "end": "2026-12-09T20:35:07.949652999Z",
+    "scheduled": 512513,
+    "completed": 512513,
+    "failed": 0,
+    "not_accepted": 0,
+    "not_completed": 0,
+    "failed_by_reason": {},
+    "not_accepted_by_cause": {},
+    "not_accepted_collected": {},
+    "completed_slower_than": {
+      "300": 12018
+    },
+    "share": {
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "slower_than_300s": 0.02344916128956729,
+      "slower_than_600s": 0
+    },
+    "completion_ms": {
+      "p50": 95629,
+      "p90": 254828,
+      "p99": 310465,
+      "p999": 323211,
+      "max": 346858
+    },
+    "start_delay_ms": {
+      "p50": 89641,
+      "p90": 248561,
+      "p99": 304796,
+      "p999": 313831,
+      "max": 317023
+    },
+    "execution_ms": {
+      "p50": 3400,
+      "p90": 10070,
+      "p99": 23075,
+      "p999": 38710,
+      "max": 91965
+    }
+  }
+}

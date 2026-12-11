@@ -1,0 +1,15 @@
+# Prometheus scrapes the Restate server pods on their node port (5122, /metrics). It lives in the
+# monitoring namespace because the operator owns the `restate` namespace and recreates it on reset.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: restate-server
+  namespace: monitoring
+spec:
+  namespaceSelector:
+    matchNames: [restate]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: restate
+  podMetricsEndpoints:
+    - { port: metrics, path: /metrics }

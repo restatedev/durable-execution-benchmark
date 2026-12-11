@@ -1,0 +1,26 @@
+# dbos.sh fills in ${APP_IMAGE} and ${STACK}.
+# Creates the system database's tables (`dbos schema`) and the app tables (knex), before the apps start.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dbos-migrate
+  namespace: dbos-app
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: OnFailure
+      nodeSelector: { bench/pool: apps-${STACK} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: apps-${STACK}, effect: NoSchedule }
+      containers:
+        - name: migrate
+          image: ${APP_IMAGE}
+          command: [npm, run, migrate]
+          env:
+            - { name: DBOS_SYSTEM_DATABASE_URL, value: "postgresql://postgres:dbos@postgres.dbos.svc.cluster.local:5432/bench_dbos_sys" }
+            - { name: DBOS_DATABASE_URL, value: "postgresql://postgres:dbos@postgres.dbos.svc.cluster.local:5432/bench" }
+          resources:
+            requests: { cpu: 500m, memory: 1Gi }
+            limits: { memory: 1Gi }

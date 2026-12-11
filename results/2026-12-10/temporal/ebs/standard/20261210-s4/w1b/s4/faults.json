@@ -1,0 +1,14 @@
+[
+  {
+    "event": "join",
+    "t": "2026-12-10T03:47:47.401Z",
+    "nodes": [
+      "ip-10-42-18-173.ec2.internal",
+      "ip-10-42-4-94.ec2.internal",
+      "ip-10-42-51-156.ec2.internal",
+      "ip-10-42-61-217.ec2.internal",
+      "ip-10-42-67-15.ec2.internal",
+      "ip-10-42-82-209.ec2.internal"
+    ]
+  }
+]

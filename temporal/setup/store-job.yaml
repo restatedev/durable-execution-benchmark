@@ -1,0 +1,57 @@
+# Fresh Temporal stores for one run (temporal.sh reset): drops the Cassandra keyspace and the visibility
+# index, then creates them as the Helm chart's schema job does (chart 1.8.0, templates/server-job.yaml):
+# keyspace `temporal` with NetworkTopologyStrategy and RF 3 in datacenter ${AWS_REGION}, Temporal's
+# schema, and the visibility index with Temporal's index template. Runs on the infra nodes.
+# temporal.sh fills in ${NS}, ${ADMINTOOLS_IMAGE} and ${AWS_REGION}.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: temporal-store-reset
+  namespace: ${NS}
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: OnFailure
+      nodeSelector: { bench/pool: infra }
+      initContainers:
+        - name: drop
+          image: ${ADMINTOOLS_IMAGE}
+          command: [sh, -c]
+          args:
+            - temporal-cassandra-tool --quiet drop-keyspace -f -k temporal &&
+              temporal-elasticsearch-tool drop-index --fail
+          env: &env
+            - { name: CASSANDRA_HOST, value: cassandra.${NS}.svc.cluster.local }
+            - { name: CASSANDRA_PORT, value: "9042" }
+            - { name: CASSANDRA_KEYSPACE, value: temporal }
+            - { name: ES_SCHEME, value: http }
+            - { name: ES_HOST, value: opensearch.${NS}.svc.cluster.local }
+            - { name: ES_PORT, value: "9200" }
+            - { name: ES_SERVER, value: "http://opensearch.${NS}.svc.cluster.local:9200" }
+            - { name: ES_VERSION, value: v7 }
+            - { name: ES_VISIBILITY_INDEX, value: temporal_visibility_v1 }
+        - name: create-keyspace
+          image: ${ADMINTOOLS_IMAGE}
+          command: [temporal-cassandra-tool, create, -k, temporal, --replication-factor, "3", --datacenter, "${AWS_REGION}"]
+          env: *env
+        - name: cassandra-schema
+          image: ${ADMINTOOLS_IMAGE}
+          command: [sh, -c]
+          args:
+            - temporal-cassandra-tool setup-schema -v 0.0 &&
+              temporal-cassandra-tool update-schema --schema-dir /etc/temporal/schema/cassandra/temporal/versioned
+          env: *env
+        - name: visibility-index
+          image: ${ADMINTOOLS_IMAGE}
+          command: [sh, -c]
+          args:
+            - temporal-elasticsearch-tool update-schema --index "" &&
+              temporal-elasticsearch-tool create-index &&
+              temporal-elasticsearch-tool update-schema --index "$ES_VISIBILITY_INDEX"
+          env: *env
+      containers:
+        - name: done
+          image: ${ADMINTOOLS_IMAGE}
+          command: [sh, -c, 'echo "stores created"']

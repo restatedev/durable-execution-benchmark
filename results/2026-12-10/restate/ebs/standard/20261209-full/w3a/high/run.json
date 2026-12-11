@@ -1,0 +1,129 @@
+{
+  "system": "restate",
+  "stack": "restate",
+  "profile": "ebs",
+  "mode": "standard",
+  "batch": "20261209-full",
+  "workload": "w3a",
+  "run": "high",
+  "harness_image": "<registry>/bench/orchestrator@sha256:b167a3616503129dc8abc0846d582044d2c288248fa14c7ac450592755025c03",
+  "images": [
+    "<registry>/bench/restate-app@sha256:298a4d0148183380a593679df2a8269e56bf3ab7b596ab9d4981a1048d3ffa4a",
+    "ghcr.io/restatedev/restate-operator:3.2.0",
+    "ghcr.io/restatedev/restate:1.8.2-rc.1@sha256:22a69e8ffc97d0a2ee5266e2a7af8b17823cbc029a8060c0b5eb1bdda143f2ba"
+  ],
+  "app_env": [
+    "BRANCH_SCOPE=parent",
+    "NODE_PROCESSES=2",
+    "RECORD_DIR=/records",
+    "RESTATE_SERVICES=W,Counter,Hold"
+  ],
+  "nodes": [
+    {
+      "name": "ip-10-42-17-235.ec2.internal",
+      "pool": "restate",
+      "zone": "us-east-1d",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.1-eks-9adbfea",
+      "os": "Amazon Linux 2023.12.20261118",
+      "kernel": "6.18.62-127.179.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-26-118.ec2.internal",
+      "pool": "infra",
+      "zone": "us-east-1d",
+      "instance_type": "m8g.2xlarge",
+      "kubelet": "v1.37.1-eks-8418f54",
+      "os": "Amazon Linux 2023.12.20261102",
+      "kernel": "6.18.56-125.164.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-44-8.ec2.internal",
+      "pool": "infra",
+      "zone": "us-east-1a",
+      "instance_type": "m8g.2xlarge",
+      "kubelet": "v1.37.1-eks-8418f54",
+      "os": "Amazon Linux 2023.12.20261102",
+      "kernel": "6.18.56-125.164.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-51-216.ec2.internal",
+      "pool": "loadgen-restate",
+      "zone": "us-east-1a",
+      "instance_type": "c8g.2xlarge",
+      "kubelet": "v1.37.1-eks-9adbfea",
+      "os": "Amazon Linux 2023.12.20261118",
+      "kernel": "6.18.62-127.179.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-52-24.ec2.internal",
+      "pool": "apps-restate",
+      "zone": "us-east-1a",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.1-eks-9adbfea",
+      "os": "Amazon Linux 2023.12.20261118",
+      "kernel": "6.18.62-127.179.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-56-3.ec2.internal",
+      "pool": "restate",
+      "zone": "us-east-1a",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.1-eks-9adbfea",
+      "os": "Amazon Linux 2023.12.20261118",
+      "kernel": "6.18.62-127.179.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-6-72.ec2.internal",
+      "pool": "apps-restate",
+      "zone": "us-east-1d",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.1-eks-9adbfea",
+      "os": "Amazon Linux 2023.12.20261118",
+      "kernel": "6.18.62-127.179.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-7-250.ec2.internal",
+      "pool": "loadgen-restate",
+      "zone": "us-east-1d",
+      "instance_type": "c8g.2xlarge",
+      "kubelet": "v1.37.1-eks-9adbfea",
+      "os": "Amazon Linux 2023.12.20261118",
+      "kernel": "6.18.62-127.179.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-80-124.ec2.internal",
+      "pool": "restate",
+      "zone": "us-east-1b",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.1-eks-9adbfea",
+      "os": "Amazon Linux 2023.12.20261118",
+      "kernel": "6.18.62-127.179.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-85-49.ec2.internal",
+      "pool": "loadgen-restate",
+      "zone": "us-east-1b",
+      "instance_type": "c8g.2xlarge",
+      "kubelet": "v1.37.1-eks-9adbfea",
+      "os": "Amazon Linux 2023.12.20261118",
+      "kernel": "6.18.62-127.179.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-91-238.ec2.internal",
+      "pool": "apps-restate",
+      "zone": "us-east-1b",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.1-eks-9adbfea",
+      "os": "Amazon Linux 2023.12.20261118",
+      "kernel": "6.18.62-127.179.amzn2023.aarch64"
+    }
+  ],
+  "system_config": "# The Restate cluster for standard mode (RESTATE.md §1–2), managed by the Restate operator 3.2.0.\n# restate.sh fills in the ${...} values with envsubst:\n#   RESTATE_IMAGE    the Restate 1.8.2-rc.1 release image, pinned by digest (SETUP.md §6, decision 16)\n#   STORAGE_CLASS    local-nvme (`local` profile) or gp3-data (`ebs` profile)\n#   DATA_VOLUME_BYTES size of each server's volume: 800 GiB by default, 1,000 GiB on `ebs` (SETUP.md §3)\n#   SNAPSHOT_BUCKET  S3 bucket for partition snapshots\n#   AWS_REGION       region of that bucket\n#   CPU_REQUEST      CPU request: the node's allocatable CPU minus the daemonsets' requests (no CPU limit)\napiVersion: restate.dev/v1\nkind: RestateCluster\nmetadata:\n  name: restate\nspec:\n  cluster:\n    # The operator provisions the cluster once; the servers don't auto-provision (operator README).\n    autoProvision: true\n  compute:\n    replicas: 3\n    image: ghcr.io/restatedev/restate:1.8.2-rc.1@sha256:22a69e8ffc97d0a2ee5266e2a7af8b17823cbc029a8060c0b5eb1bdda143f2ba\n    # One pod per server node; memory requests = limits = 27 GiB (SETUP.md §4), no CPU limit.\n    resources:\n      requests:\n        cpu: \"15700m\"\n        memory: 27Gi\n      limits:\n        memory: 27Gi\n    env:\n      # location = <region>.<zone>, required for {zone: 2} replication. POD_REGION and POD_ZONE\n      # come from the pod's topology labels, which Kubernetes copies from the node.\n      - name: RESTATE_LOCATION\n        value: \"$(POD_REGION).$(POD_ZONE)\"\n      # Region for the snapshot bucket; credentials come from EKS Pod Identity.\n      - name: AWS_REGION\n        value: us-east-1\n    nodeSelector:\n      bench/pool: restate\n    tolerations:\n      - key: bench/pool\n        operator: Equal\n        value: restate\n        effect: NoSchedule\n    topologySpreadConstraints:\n      - maxSkew: 1\n        topologyKey: topology.kubernetes.io/zone\n        whenUnsatisfiable: DoNotSchedule\n        labelSelector:\n          matchLabels:\n            app.kubernetes.io/name: restate\n            app.kubernetes.io/instance: restate\n    affinity:\n      podAntiAffinity:\n        requiredDuringSchedulingIgnoredDuringExecution:\n          - topologyKey: kubernetes.io/hostname\n            labelSelector:\n              matchLabels:\n                app.kubernetes.io/name: restate\n                app.kubernetes.io/instance: restate\n  storage:\n    storageClassName: gp3-data\n    storageRequestBytes: 1073741824000\n  security:\n    # Callers allowed by the operator's NetworkPolicies, in addition to the app pods, which carry\n    # the label allow.restate.dev/restate: \"true\".\n    networkPeers:\n      ingress:\n        - namespaceSelector:\n            matchLabels: { kubernetes.io/metadata.name: bench }\n      admin:\n        - namespaceSelector:\n            matchLabels: { kubernetes.io/metadata.name: bench }\n      node:\n        - namespaceSelector:\n            matchLabels: { kubernetes.io/metadata.name: monitoring }\n  # Every key below differs from its default; RESTATE.md §2.1 has the reason and source of each.\n  # log-format = json is set by the operator (RESTATE_LOG_FORMAT).\n  config: |\n    auto-provision = false\n    default-replication = \"{zone: 2}\"\n    default-num-partitions = 48\n    rocksdb-total-memory-size = \"13.5 GiB\"\n    # restate.sh RETENTION: journal and idempotency retention; empty in every standard run (defaults, 1 d)\n    \n\n    [metadata-client]\n    type = \"replicated\"\n    addresses = [\"http://restate-cluster:5122/\"]\n\n    [log-server]\n    rocksdb-disable-wal-fsync = true\n\n    [worker]\n    # one RocksDB database per partition; only on fresh, empty nodes (decision 17)\n    use-multi-db-layout = true\n\n    [worker.snapshots]\n    destination = \"s3://<snapshot-bucket>/restate\"\n    snapshot-interval = \"2h\"\n    snapshot-interval-num-records = 1000000\n\n    # restate.sh RESTATE_CONFIG_EXTRA: extra tables, empty in every standard run\n    ",
+  "target_args": "--restate-ingress http://restate.restate.svc.cluster.local:8080 --restate-admin http://restate.restate.svc.cluster.local:9070 --restate-scope request",
+  "rate": 10057,
+  "warmup": "60s",
+  "duration": "300s",
+  "p99_limit_ms": 1000,
+  "workload_naming": 2
+}

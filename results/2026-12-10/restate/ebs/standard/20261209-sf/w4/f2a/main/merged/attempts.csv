@@ -1,0 +1,10 @@
+unix_s,phase,cause,count
+1796838468,step2,reattach,7
+1796838469,step2,reattach,199
+1796838470,step2,reattach,514
+1796838471,step2,conn,3732
+1796838471,step2,reattach,516
+1796838472,step2,conn,592
+1796838472,step2,reattach,245
+1796838473,step2,reattach,196
+1796838474,step2,reattach,4

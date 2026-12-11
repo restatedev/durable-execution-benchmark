@@ -1,0 +1,178 @@
+# PostgreSQL 18 + Patroni 4.1 (DBOS.md §1, §2.1; SETUP.md §4): one pod per postgres node, 3 pods in 3 AZs,
+# one primary and 2 standbys with quorum-synchronous replication. Patroni keeps its state in Kubernetes
+# Endpoints (use_endpoints) and points the Service `postgres` at the leader. No connection pooler.
+# Data directory and WAL share one volume on the profile's disk (${STORAGE_CLASS}).
+# dbos.sh fills in ${POSTGRES_IMAGE}, ${STORAGE_CLASS} and ${CPU_REQUEST}.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dbos
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: patroni
+  namespace: dbos
+---
+# Patroni's permissions on Kubernetes, as in Patroni's example (kubernetes/patroni_k8s.yaml)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: patroni
+  namespace: dbos
+rules:
+  - apiGroups: [""]
+    resources: [configmaps]
+    verbs: [create, get, list, patch, update, watch, delete, deletecollection]
+  - apiGroups: [""]
+    resources: [endpoints]
+    verbs: [get, patch, update, create, list, watch, delete, deletecollection]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, patch, update, watch]
+  - apiGroups: [""]
+    resources: [services]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: patroni
+  namespace: dbos
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: patroni }
+subjects:
+  - { kind: ServiceAccount, name: patroni, namespace: dbos }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: bench-patroni-k8s-ep-access
+rules:
+  - apiGroups: [""]
+    resources: [endpoints]
+    resourceNames: [kubernetes]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: bench-patroni-k8s-ep-access
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: bench-patroni-k8s-ep-access }
+subjects:
+  - { kind: ServiceAccount, name: patroni, namespace: dbos }
+---
+# The leader: Patroni writes the primary's address into these Endpoints
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: dbos
+  labels: { application: patroni, cluster-name: postgres }
+spec:
+  type: ClusterIP
+  # unnamed, like the port Patroni writes into the Endpoints; a named port wouldn't match it
+  ports:
+    - { port: 5432, targetPort: 5432 }
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: postgres
+  namespace: dbos
+  labels: { application: patroni, cluster-name: postgres }
+subsets: []
+---
+# Keeps Patroni's postgres-config Endpoints from being cleaned up
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-config
+  namespace: dbos
+  labels: { application: patroni, cluster-name: postgres }
+spec:
+  clusterIP: None
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-nodes
+  namespace: dbos
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: { application: patroni, cluster-name: postgres }
+  ports:
+    - { name: postgresql, port: 5432 }
+    - { name: patroni, port: 8008 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: dbos
+spec:
+  serviceName: postgres-nodes
+  replicas: 3
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels: { application: patroni, cluster-name: postgres }
+  template:
+    metadata:
+      labels: { application: patroni, cluster-name: postgres }
+    spec:
+      serviceAccountName: patroni
+      # A fresh EBS volume's root belongs to root (ebs profile), so the pod's group gets write access to the data
+      # volume: postgres, uid and gid 999 in the postgres image. local-path volumes are created world-writable.
+      securityContext: { fsGroup: 999, fsGroupChangePolicy: OnRootMismatch }
+      nodeSelector: { bench/pool: postgres }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: postgres, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: { application: patroni, cluster-name: postgres }
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: postgres
+          image: ${POSTGRES_IMAGE}
+          env:
+            - name: PATRONI_KUBERNETES_POD_IP
+              valueFrom: { fieldRef: { fieldPath: status.podIP } }
+            - name: PATRONI_KUBERNETES_NAMESPACE
+              valueFrom: { fieldRef: { fieldPath: metadata.namespace } }
+            - name: PATRONI_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+            - { name: PATRONI_SCOPE, value: postgres }
+            # Sizing (DBOS.md §2.1): 36 app processes (18 pods × 2) × (10 system + 10 datasource connections) = 720,
+            # plus clients and admin; shared_buffers 25% and effective_cache_size 50% of 27 GiB
+            - { name: PG_MAX_CONNECTIONS, value: "900" }
+            - { name: PG_SHARED_BUFFERS, value: 6912MB }
+            - { name: PG_EFFECTIVE_CACHE_SIZE, value: 13824MB }
+          ports:
+            - { name: postgresql, containerPort: 5432 }
+            - { name: patroni, containerPort: 8008 }
+          readinessProbe:
+            httpGet: { path: /readiness, port: patroni }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests: { cpu: "${CPU_REQUEST}", memory: 27Gi }
+            limits: { memory: 27Gi }
+          volumeMounts:
+            - { name: pgdata, mountPath: /home/postgres/pgdata }
+            # shared memory for parallel query workers
+            - { name: dshm, mountPath: /dev/shm }
+      volumes:
+        - name: dshm
+          emptyDir: { medium: Memory, sizeLimit: 1Gi }
+  volumeClaimTemplates:
+    - metadata:
+        name: pgdata
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: ${STORAGE_CLASS}
+        resources:
+          requests: { storage: ${DATA_VOLUME_SIZE} }

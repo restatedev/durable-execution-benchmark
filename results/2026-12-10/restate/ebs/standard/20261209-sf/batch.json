@@ -1,0 +1,10 @@
+{
+  "system": "restate",
+  "stack": "restate",
+  "profile": "ebs",
+  "workloads": "w4",
+  "points": "f1a f1b f2a f2b",
+  "async_workload": "w4",
+  "harness_image": "<registry>/bench/orchestrator@sha256:c6edbeda073cd90eb9aed70bc9613c4a6347c2cbf09ec9ec0c8a969b64c44bea",
+  "workload_naming": 2
+}

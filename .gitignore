@@ -1,0 +1,47 @@
+# Dependencies and build output
+node_modules/
+dist/
+temporal/lib/
+*.tsbuildinfo
+loadgen/loadgen
+*.test
+coverage/
+
+# Data directories of local smoke tests
+restate-data/
+
+# Account-specific configuration: keep your filled-in copies outside the repository.
+# Only the examples (<system>/env/*.env.example, setup/terraform/*.example.*) are committed.
+*.env
+!*.env.example
+*.tfvars
+*.tfvars.json
+*.tfbackend
+!*.example.tfvars
+!*.example.tfbackend
+
+# Terraform working files (setup/terraform/.gitignore has the details)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs and scratch files
+*.log
+tmp/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Claude Code: personal settings and worktrees (shared skills under .claude/skills/ are committed)
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md

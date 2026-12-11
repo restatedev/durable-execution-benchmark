@@ -1,0 +1,206 @@
+{
+  "run_id": "20261209-sf-w4-f2b",
+  "window_s": 1800,
+  "slow_s": [
+    300,
+    600
+  ],
+  "phases": [
+    {
+      "name": "warmup",
+      "kind": "warmup",
+      "measured": false,
+      "start": "2026-12-09T04:15:26.13051346Z",
+      "end": "2026-12-09T04:16:26.172559149Z",
+      "scheduled": 6944,
+      "completed": 6944,
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "failed_by_reason": {},
+      "not_accepted_by_cause": {},
+      "not_accepted_collected": {},
+      "completed_slower_than": {},
+      "share": {
+        "failed": 0,
+        "not_accepted": 0,
+        "not_completed": 0,
+        "slower_than_300s": 0,
+        "slower_than_600s": 0
+      },
+      "completion_ms": {
+        "p50": 215,
+        "p90": 597,
+        "p99": 2089,
+        "p999": 2155,
+        "max": 2171
+      },
+      "start_delay_ms": {
+        "p50": 30,
+        "p90": 51,
+        "p99": 71,
+        "p999": 83,
+        "max": 106
+      },
+      "execution_ms": {
+        "p50": 184,
+        "p90": 540,
+        "p99": 2027,
+        "p999": 2096,
+        "max": 2121
+      }
+    },
+    {
+      "name": "step1",
+      "kind": "measured",
+      "measured": true,
+      "start": "2026-12-09T04:16:26.13051346Z",
+      "end": "2026-12-09T04:21:26.172559149Z",
+      "scheduled": 35228,
+      "completed": 35228,
+      "failed": 0,
+      "not_accepted": 0,
+      "not_completed": 0,
+      "failed_by_reason": {},
+      "not_accepted_by_cause": {},
+      "not_accepted_collected": {},
+      "completed_slower_than": {
+        "300": 16,
+        "600": 16
+      },
+      "share": {
+        "failed": 0,
+        "not_accepted": 0,
+        "not_completed": 0,
+        "slower_than_300s": 0.0004541841716816169,
+        "slower_than_600s": 0.0004541841716816169
+      },
+      "completion_ms": {
+        "p50": 213,
+        "p90": 339,
+        "p99": 1355,
+        "p999": 1898,
+        "max": 1376835
+      },
+      "start_delay_ms": {
+        "p50": 29,
+        "p90": 47,
+        "p99": 68,
+        "p999": 85,
+        "max": 123
+      },
+      "execution_ms": {
+        "p50": 182,
+        "p90": 295,
+        "p99": 1290,
+        "p999": 1819,
+        "max": 1376811
+      }
+    },
+    {
+      "name": "step2",
+      "kind": "measured",
+      "measured": true,
+      "start": "2026-12-09T04:21:26.13051346Z",
+      "end": "2026-12-09T04:41:26.172559149Z",
+      "scheduled": 140063,
+      "completed": 34405,
+      "failed": 105658,
+      "not_accepted": 105658,
+      "not_completed": 0,
+      "failed_by_reason": {
+        "not_accepted": 105658
+      },
+      "not_accepted_by_cause": {
+        "timeout": 105658
+      },
+      "not_accepted_collected": {
+        "ok": 105658
+      },
+      "completed_slower_than": {
+        "300": 30869,
+        "600": 2
+      },
+      "share": {
+        "failed": 0.7543605377580089,
+        "not_accepted": 0.7543605377580089,
+        "not_completed": 0,
+        "slower_than_300s": 0.22039367998686304,
+        "slower_than_600s": 0.000014279288605841657
+      },
+      "completion_ms": {
+        "p50": 392229,
+        "p90": 462641,
+        "p99": 540421,
+        "p999": 568177,
+        "max": 1378318
+      },
+      "start_delay_ms": {
+        "p50": 61308,
+        "p90": 101131,
+        "p99": 139731,
+        "p999": 172550,
+        "max": 962035
+      },
+      "execution_ms": {
+        "p50": 335119,
+        "p90": 421895,
+        "p99": 500337,
+        "p999": 511359,
+        "max": 1378285
+      }
+    }
+  ],
+  "measured": {
+    "name": "measured",
+    "measured": true,
+    "start": "2026-12-09T04:16:26.13051346Z",
+    "end": "2026-12-09T04:41:26.172559149Z",
+    "scheduled": 175291,
+    "completed": 69633,
+    "failed": 105658,
+    "not_accepted": 105658,
+    "not_completed": 0,
+    "failed_by_reason": {
+      "not_accepted": 105658
+    },
+    "not_accepted_by_cause": {
+      "timeout": 105658
+    },
+    "not_accepted_collected": {
+      "ok": 105658
+    },
+    "completed_slower_than": {
+      "300": 30885,
+      "600": 18
+    },
+    "share": {
+      "failed": 0.6027577000530546,
+      "not_accepted": 0.6027577000530546,
+      "not_completed": 0,
+      "slower_than_300s": 0.17619273094454366,
+      "slower_than_600s": 0.00010268639005995744
+    },
+    "completion_ms": {
+      "p50": 1261,
+      "p90": 438829,
+      "p99": 520190,
+      "p999": 566110,
+      "max": 1378318
+    },
+    "start_delay_ms": {
+      "p50": 67,
+      "p90": 86865,
+      "p99": 127933,
+      "p999": 163249,
+      "max": 962035
+    },
+    "execution_ms": {
+      "p50": 1209,
+      "p90": 393708,
+      "p99": 487012,
+      "p999": 509551,
+      "max": 1378285
+    }
+  }
+}

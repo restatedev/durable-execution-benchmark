@@ -1,0 +1,4 @@
+# Restate operator 3.2.0 (oci://ghcr.io/restatedev/restate-operator-helm). Defaults, except that it
+# runs on the infra nodes.
+nodeSelector:
+  bench/pool: infra

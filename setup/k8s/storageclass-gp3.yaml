@@ -1,0 +1,19 @@
+# gp3 volumes through the EBS CSI driver: the infra tier now, and the `ebs` storage profile's
+# data volumes (SETUP.md §3), which set their own IOPS and throughput in a separate class.
+# ../cluster.sh fills in the volume tags from BENCH_TAGS (one tagSpecification_N parameter per tag).
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+allowVolumeExpansion: true
+mountOptions: [noatime]
+parameters:
+  type: gp3
+  csi.storage.k8s.io/fstype: xfs
+  encrypted: "true"
+${EBS_TAG_PARAMETERS}

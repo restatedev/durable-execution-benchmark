@@ -1,0 +1,108 @@
+# Values for the Temporal Helm chart 1.8.0 (server 1.32.2), standard mode (TEMPORAL.md §1–§2,
+# SETUP.md §4). Cassandra and OpenSearch are deployed separately (cassandra.yaml, opensearch.yaml).
+# temporal.sh fills in ${SERVER_TAG}, ${ADMINTOOLS_TAG} (tag@digest), ${AWS_REGION}, ${NS} (the stack: temporal or
+# temporal-6n), the services' pool and their resources, which depend on the layout (SETUP.md §4: 3 or 6 nodes).
+server:
+  image:
+    repository: temporalio/server
+    tag: "${SERVER_TAG}"
+  # frontend, history, matching and worker: 3 replicas each, one per AZ
+  replicaCount: 3
+  metrics:
+    serviceMonitor:
+      enabled: true
+  config:
+    persistence:
+      defaultStore: default
+      visibilityStore: visibility
+      # "Temporal recommends that small production clusters use 512 shards" (fixed at setup)
+      numHistoryShards: 512
+      datastores:
+        default:
+          cassandra:
+            hosts: "cassandra.${NS}.svc.cluster.local"
+            port: 9042
+            keyspace: temporal
+            # keyspace with NetworkTopologyStrategy, RF 3 (temporal-cassandra-tool create --replication-factor 3
+            # --datacenter <region>); consistency stays at Temporal's default LOCAL_QUORUM / LOCAL_SERIAL
+            replicationFactor: 3
+            datacenter: "${AWS_REGION}"
+            # gocql connections per Cassandra node, per Temporal process: 20, as in Temporal's own config
+            # template (common/config/config_template_embedded.yaml); the chart leaves it unset (gocql: 2)
+            maxConns: 20
+        visibility:
+          elasticsearch:
+            version: v7
+            url:
+              scheme: http
+              host: "opensearch.${NS}.svc.cluster.local:9200"
+            indices:
+              visibility: temporal_visibility_v1
+    namespaces:
+      create: true
+      namespace:
+        # retention 1 d: parity (retention); TEMPORAL.md §2.1
+        - name: default
+          retention: 1d
+  # Archival stays disabled (the chart's default; no workload uses it).
+  dynamicConfig:
+    # Parity: lift the admission limiters on the measured path (TEMPORAL.md §2.1)
+    frontend.rps: [{ value: 1000000, constraints: {} }]
+    frontend.namespaceRPS: [{ value: 1000000, constraints: {} }]
+    # ... except this one: a finite cap on long-running requests per frontend and API, above the 3,600
+    # polls our workers can hold, so that an overload is rejected instead of filling frontend memory
+    frontend.namespaceCount: [{ value: 4000, constraints: {} }]
+    history.rps: [{ value: 1000000, constraints: {} }]
+    matching.rps: [{ value: 1000000, constraints: {} }]
+    frontend.persistenceMaxQPS: [{ value: 1000000, constraints: {} }]
+    history.persistenceMaxQPS: [{ value: 1000000, constraints: {} }]
+    matching.persistenceMaxQPS: [{ value: 1000000, constraints: {} }]
+    system.visibilityPersistenceMaxWriteQPS: [{ value: 1000000, constraints: {} }]
+    admin.matchingNamespaceTaskqueueToPartitionDispatchRate: [{ value: 1000000, constraints: {} }]
+    admin.matchingNamespaceToPartitionDispatchRate: [{ value: 1000000, constraints: {} }]
+  frontend:
+    resources:
+      requests: { cpu: "${FRONTEND_CPU}", memory: ${FRONTEND_MEMORY} }
+      limits: { memory: ${FRONTEND_MEMORY} }
+    nodeSelector: { bench/pool: ${SERVICES_POOL} }
+    tolerations: [{ key: bench/pool, operator: Equal, value: ${SERVICES_POOL}, effect: NoSchedule }]
+    topologySpreadConstraints:
+      - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: DoNotSchedule,
+          labelSelector: { matchLabels: { app.kubernetes.io/name: temporal, app.kubernetes.io/component: frontend } } }
+  history:
+    resources:
+      requests: { cpu: "${HISTORY_CPU}", memory: ${HISTORY_MEMORY} }
+      limits: { memory: ${HISTORY_MEMORY} }
+    nodeSelector: { bench/pool: ${SERVICES_POOL} }
+    tolerations: [{ key: bench/pool, operator: Equal, value: ${SERVICES_POOL}, effect: NoSchedule }]
+    topologySpreadConstraints:
+      - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: DoNotSchedule,
+          labelSelector: { matchLabels: { app.kubernetes.io/name: temporal, app.kubernetes.io/component: history } } }
+  matching:
+    resources:
+      requests: { cpu: "${MATCHING_CPU}", memory: ${MATCHING_MEMORY} }
+      limits: { memory: ${MATCHING_MEMORY} }
+    nodeSelector: { bench/pool: ${SERVICES_POOL} }
+    tolerations: [{ key: bench/pool, operator: Equal, value: ${SERVICES_POOL}, effect: NoSchedule }]
+    topologySpreadConstraints:
+      - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: DoNotSchedule,
+          labelSelector: { matchLabels: { app.kubernetes.io/name: temporal, app.kubernetes.io/component: matching } } }
+  worker:
+    resources:
+      requests: { cpu: 500m, memory: 1Gi }
+      limits: { memory: 1Gi }
+    nodeSelector: { bench/pool: ${SERVICES_POOL} }
+    tolerations: [{ key: bench/pool, operator: Equal, value: ${SERVICES_POOL}, effect: NoSchedule }]
+    topologySpreadConstraints:
+      - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: DoNotSchedule,
+          labelSelector: { matchLabels: { app.kubernetes.io/name: temporal, app.kubernetes.io/component: worker } } }
+
+# Admin tools (schema jobs, namespace job, tctl/temporal CLI) on the infra nodes
+admintools:
+  image:
+    repository: temporalio/admin-tools
+    tag: "${ADMINTOOLS_TAG}"
+  nodeSelector: { bench/pool: infra }
+
+web:
+  enabled: false
