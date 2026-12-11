@@ -1,0 +1,101 @@
+# The Restate cluster for standard mode (RESTATE.md §1–2), managed by the Restate operator 3.2.0.
+# restate.sh fills in the ${...} values with envsubst:
+#   RESTATE_IMAGE    the Restate 1.8.2-rc.1 release image, pinned by digest (RESTATE.md)
+#   STORAGE_CLASS    local-nvme (`local` profile) or gp3-data (`ebs` profile)
+#   DATA_VOLUME_BYTES size of each server's volume: 800 GiB by default, 1,000 GiB on `ebs` (SETUP.md §3)
+#   SNAPSHOT_BUCKET  S3 bucket for partition snapshots
+#   AWS_REGION       region of that bucket
+#   CPU_REQUEST      CPU request: the node's allocatable CPU minus the daemonsets' requests (no CPU limit)
+apiVersion: restate.dev/v1
+kind: RestateCluster
+metadata:
+  name: restate
+spec:
+  cluster:
+    # The operator provisions the cluster once; the servers don't auto-provision (operator README).
+    autoProvision: true
+  compute:
+    replicas: 3
+    image: ${RESTATE_IMAGE}
+    # One pod per server node; memory requests = limits = 27 GiB (SETUP.md §4), no CPU limit.
+    resources:
+      requests:
+        cpu: "${CPU_REQUEST}"
+        memory: 27Gi
+      limits:
+        memory: 27Gi
+    env:
+      # location = <region>.<zone>, required for {zone: 2} replication. POD_REGION and POD_ZONE
+      # come from the pod's topology labels, which Kubernetes copies from the node.
+      - name: RESTATE_LOCATION
+        value: "$(POD_REGION).$(POD_ZONE)"
+      # Region for the snapshot bucket; credentials come from EKS Pod Identity.
+      - name: AWS_REGION
+        value: ${AWS_REGION}
+    nodeSelector:
+      bench/pool: restate
+    tolerations:
+      - key: bench/pool
+        operator: Equal
+        value: restate
+        effect: NoSchedule
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: restate
+            app.kubernetes.io/instance: restate
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - topologyKey: kubernetes.io/hostname
+            labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: restate
+                app.kubernetes.io/instance: restate
+  storage:
+    storageClassName: ${STORAGE_CLASS}
+    storageRequestBytes: ${DATA_VOLUME_BYTES}
+  security:
+    # Callers allowed by the operator's NetworkPolicies, in addition to the app pods, which carry
+    # the label allow.restate.dev/restate: "true".
+    networkPeers:
+      ingress:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: bench }
+      admin:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: bench }
+      node:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: monitoring }
+  # Every key below differs from its default; RESTATE.md §2.1 has the reason and source of each.
+  # log-format = json is set by the operator (RESTATE_LOG_FORMAT).
+  config: |
+    auto-provision = false
+    default-replication = "{zone: 2}"
+    default-num-partitions = 48
+    rocksdb-total-memory-size = "13.5 GiB"
+
+    [metadata-client]
+    type = "replicated"
+    addresses = ["http://restate-cluster:5122/"]
+
+    [log-server]
+    rocksdb-disable-wal-fsync = true
+
+    [worker]
+    # one RocksDB database per partition; only on fresh, empty nodes (RESTATE.md §2.1).
+    # This layout will be the default in the future; it is off by default only for backwards compatibility with
+    # existing clusters.
+    use-multi-db-layout = true
+
+    [worker.snapshots]
+    destination = "s3://${SNAPSHOT_BUCKET}/restate"
+    snapshot-interval = "2h"
+    snapshot-interval-num-records = 1000000
+
+    # restate.sh RESTATE_CONFIG_EXTRA: extra tables, empty in every standard run
+    ${RESTATE_EXTRA_TOML}

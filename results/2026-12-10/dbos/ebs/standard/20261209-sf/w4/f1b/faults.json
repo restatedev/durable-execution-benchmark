@@ -1,0 +1,116 @@
+[
+  {
+    "fault": "container-kill",
+    "pod": "dbos-app-0",
+    "node": "ip-10-42-31-26.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://37d5efa7704b81f9ca4a0264249b3cf9dc750da03faaba06e7fe7373526395f4",
+    "action": "kill-container",
+    "container_id": "37d5efa7704b81f9ca4a0264249b3cf9dc750da03faaba06e7fe7373526395f4",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod472e79d5_ebdc_451b_8497_ed3b37df3425.slice/cri-containerd-37d5efa7704b81f9ca4a0264249b3cf9dc750da03faaba06e7fe7373526395f4.scope",
+    "pids": [
+      322575,
+      322772,
+      323265,
+      323266
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T01:23:07.728841749Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "dbos-branch-5",
+    "node": "ip-10-42-31-26.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://02a87a62d8eaeb19bdc76edca0735141d55d26cd268d4895ae9775602642b46e",
+    "action": "kill-container",
+    "container_id": "02a87a62d8eaeb19bdc76edca0735141d55d26cd268d4895ae9775602642b46e",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-podd6187cdc_9170_4642_a296_5408b581570a.slice/cri-containerd-02a87a62d8eaeb19bdc76edca0735141d55d26cd268d4895ae9775602642b46e.scope",
+    "pids": [
+      323649,
+      323689,
+      323723,
+      323724
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T01:23:07.744388242Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "dbos-branch-0",
+    "node": "ip-10-42-31-26.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://56e8641c675f658141d53f7b48b1ef416f57de24499627442fb82c70e7fa00d4",
+    "action": "kill-container",
+    "container_id": "56e8641c675f658141d53f7b48b1ef416f57de24499627442fb82c70e7fa00d4",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod27c67a97_3388_4765_aa95_9f1b2aabb118.slice/cri-containerd-56e8641c675f658141d53f7b48b1ef416f57de24499627442fb82c70e7fa00d4.scope",
+    "pids": [
+      322846,
+      322860,
+      323314,
+      323315
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T01:23:07.729622426Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "dbos-app-5",
+    "node": "ip-10-42-31-26.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://bb20c186a2579539ac9d7e17cc24048775372dcb139ab3855a061a83c5c92579",
+    "action": "kill-container",
+    "container_id": "bb20c186a2579539ac9d7e17cc24048775372dcb139ab3855a061a83c5c92579",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod0f85ce93_4321_4181_8c4c_8a27ade19c92.slice/cri-containerd-bb20c186a2579539ac9d7e17cc24048775372dcb139ab3855a061a83c5c92579.scope",
+    "pids": [
+      323353,
+      323367,
+      323452,
+      323453
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T01:23:07.729550006Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "dbos-branch-6",
+    "node": "ip-10-42-31-26.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://f957b9bfe0de71c73f363b9f176006eaa16f25fb53d4e610592b4b70fc8adc4f",
+    "action": "kill-container",
+    "container_id": "f957b9bfe0de71c73f363b9f176006eaa16f25fb53d4e610592b4b70fc8adc4f",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod715621c5_3022_40aa_b1cd_d906d18e37d1.slice/cri-containerd-f957b9bfe0de71c73f363b9f176006eaa16f25fb53d4e610592b4b70fc8adc4f.scope",
+    "pids": [
+      323620,
+      323664,
+      323711,
+      323712
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T01:23:07.796889808Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "dbos-branch-10",
+    "node": "ip-10-42-31-26.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://302b5d5e566239a9eac4871815d43ed91343b52db9267921fd5083536f1c9cdb",
+    "action": "kill-container",
+    "container_id": "302b5d5e566239a9eac4871815d43ed91343b52db9267921fd5083536f1c9cdb",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-podbd7487a4_5b3a_41f3_9db9_d6d7fd67bf69.slice/cri-containerd-302b5d5e566239a9eac4871815d43ed91343b52db9267921fd5083536f1c9cdb.scope",
+    "pids": [
+      323639,
+      323671,
+      323725,
+      323730
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T01:23:07.797089174Z",
+    "left": 0
+  }
+]

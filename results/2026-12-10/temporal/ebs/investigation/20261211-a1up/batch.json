@@ -1,0 +1,12 @@
+{
+  "system": "temporal",
+  "stack": "temporal",
+  "profile": "ebs",
+  "workloads": "a1",
+  "points": "max",
+  "async_workload": "w4",
+  "s3_s4_workload": "w1b",
+  "s4_overload_pct": 130,
+  "harness_image": "<registry>/bench/orchestrator@sha256:9660c82ef9c4944d119089f331088a22288d5c4dea75d0720a7699ac26bd1dc0",
+  "workload_naming": 2
+}

@@ -1,0 +1,9 @@
+{
+  "system": "dbos",
+  "entities_checked": 28586,
+  "counters_checked": 285860,
+  "exact": 285860,
+  "within_unknown": 0,
+  "mismatches": 0,
+  "ok": true
+}

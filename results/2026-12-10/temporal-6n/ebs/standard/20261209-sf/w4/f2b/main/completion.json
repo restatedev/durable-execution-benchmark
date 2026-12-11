@@ -1,0 +1,1 @@
+{"event": "fault", "event_unix_s": 1796842366, "accepted_by_event": 16145, "accepted": 69403, "completed": 69403, "baseline_backlog_max": 30, "backlog_max": 4805, "backlog_max_at_s": 118, "t_clear_s": 108, "t_drain_s": 160, "t_keepup_s": 85, "t_accept_s": 100, "observed_until_s": 1200}

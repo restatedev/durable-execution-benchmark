@@ -1,0 +1,113 @@
+{
+  "unfinished": 0,
+  "phases": [
+    {
+      "name": "step1",
+      "offered_rate": 45,
+      "start": "2026-12-09T18:00:32.667657381Z",
+      "end": "2026-12-09T18:05:33.008814383Z",
+      "scheduled": 13454,
+      "ok": 13454,
+      "failed": 0,
+      "dropped": 0,
+      "retries": 0,
+      "reattaches": 0,
+      "throughput": 44.846666666666664,
+      "failures": {},
+      "attempt_errors": {},
+      "latency": {
+        "count": 13454,
+        "mean_ms": 9.444515980377576,
+        "p50_ms": 8.187,
+        "p90_ms": 10.279,
+        "p99_ms": 26.303,
+        "p999_ms": 240.383,
+        "max_ms": 315.135
+      },
+      "latency_by_class": null,
+      "p99_ms_max": 30.399,
+      "pass": true
+    },
+    {
+      "name": "step2",
+      "offered_rate": 45,
+      "start": "2026-12-09T18:05:32.667657381Z",
+      "end": "2026-12-09T18:08:33.008814383Z",
+      "scheduled": 8209,
+      "ok": 7713,
+      "failed": 496,
+      "dropped": 0,
+      "retries": 11854,
+      "reattaches": 0,
+      "throughput": 42.85,
+      "failures": {
+        "timeout": 496
+      },
+      "attempt_errors": {
+        "timeout": 12350
+      },
+      "latency": {
+        "count": 7713,
+        "mean_ms": 5136.8873504473,
+        "p50_ms": 89.471,
+        "p90_ms": 16343.039,
+        "p99_ms": 56098.815,
+        "p999_ms": 59736.063,
+        "max_ms": 59998.207
+      },
+      "latency_by_class": null,
+      "p99_ms_max": 56819.711,
+      "pass": false
+    },
+    {
+      "name": "step3",
+      "offered_rate": 45,
+      "start": "2026-12-09T18:08:32.667657381Z",
+      "end": "2026-12-09T18:18:33.008814383Z",
+      "scheduled": 26927,
+      "ok": 26927,
+      "failed": 0,
+      "dropped": 0,
+      "retries": 0,
+      "reattaches": 0,
+      "throughput": 44.87833333333333,
+      "failures": {},
+      "attempt_errors": {},
+      "latency": {
+        "count": 26927,
+        "mean_ms": 9.35821977940357,
+        "p50_ms": 8.319,
+        "p90_ms": 10.463,
+        "p99_ms": 24.047,
+        "p999_ms": 199.807,
+        "max_ms": 496.127
+      },
+      "latency_by_class": null,
+      "p99_ms_max": 24.479,
+      "pass": true
+    }
+  ],
+  "ok_all_phases": 50785,
+  "p99_limit_ms": 3515,
+  "started": "2026-12-09T17:59:31Z",
+  "ended": "2026-12-09T18:36:24Z",
+  "step_executions": 1218876,
+  "step_executions_expected": 1218840,
+  "steps_match": false,
+  "loadgen": {
+    "cpu_max_cores": 0.08,
+    "node_cores": 8,
+    "cpu_share": 0.01,
+    "send_lag_p99_ms": 1.06,
+    "send_lag_max_ms": 2.991,
+    "saturated_anytime": false,
+    "behind_at": "2026-12-09T18:05:33Z",
+    "before_behind": {
+      "cpu_max_cores": 0.01,
+      "cpu_share": 0,
+      "lag_onset": null
+    },
+    "saturated": false,
+    "rule": "before the system fell behind (2026-12-08)"
+  }
+}

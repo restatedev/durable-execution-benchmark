@@ -1,0 +1,9 @@
+{
+  "system": "temporal",
+  "entities_checked": 121058,
+  "counters_checked": 1210580,
+  "exact": 1210580,
+  "within_unknown": 0,
+  "mismatches": 0,
+  "ok": true
+}

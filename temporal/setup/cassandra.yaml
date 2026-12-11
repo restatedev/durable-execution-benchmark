@@ -1,0 +1,127 @@
+# Cassandra 5.0.9 for Temporal's persistence (TEMPORAL.md §1, §2.1; SETUP.md §4): one pod per Cassandra
+# node (pool ${CASSANDRA_POOL}: `temporal` on 3 nodes, `temporal-cassandra` on 6), so 3 pods in 3 AZs. One datacenter named after the region, one rack per AZ
+# (GossipingPropertyFileSnitch, set before first boot). Data on the profile's disk (${STORAGE_CLASS}).
+# temporal.sh fills in ${NS} (the stack: temporal or temporal-6n), ${CASSANDRA_IMAGE}, ${STORAGE_CLASS},
+# ${DATA_VOLUME_SIZE}, ${AWS_REGION}, the pool and the values sized from the layout (CASSANDRA_*).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${NS}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cassandra
+  namespace: ${NS}
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: { app: cassandra }
+  ports:
+    - { name: cql, port: 9042 }
+    - { name: intra, port: 7000 }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cassandra-config
+  namespace: ${NS}
+data:
+  # Applied to the image's cassandra.yaml before the first start (TEMPORAL.md §2.1):
+  #   concurrent_writes: "(8 * number_of_cores) is a good rule of thumb": 48 for 6 cores (3 nodes), 128 for 16 (6 nodes)
+  #   paxos_variant v2: marked "(recommended)"; Temporal uses lightweight transactions
+  configure.sh: |
+    set -eu
+    f=/etc/cassandra/cassandra.yaml
+    set_key() { # set_key <key> <value>: replace the key (commented or not), or append it
+      if grep -qE "^#? *$1:" "$f"; then sed -i -E "s|^#? *$1:.*|$1: $2|" "$f"; else echo "$1: $2" >>"$f"; fi
+    }
+    set_key concurrent_writes ${CASSANDRA_CONCURRENT_WRITES}
+    set_key paxos_variant v2
+    grep -E '^(concurrent_writes|paxos_variant|endpoint_snitch|num_tokens|commitlog_sync|commitlog_sync_period):' "$f"
+    cat /etc/cassandra/cassandra-rackdc.properties
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: cassandra
+  namespace: ${NS}
+spec:
+  serviceName: cassandra
+  replicas: 3
+  podManagementPolicy: OrderedReady
+  selector:
+    matchLabels: { app: cassandra }
+  template:
+    metadata:
+      labels: { app: cassandra }
+    spec:
+      nodeSelector: { bench/pool: ${CASSANDRA_POOL} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: ${CASSANDRA_POOL}, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: { app: cassandra }
+      terminationGracePeriodSeconds: 120
+      initContainers:
+        # Read-ahead of 4 KB on the data device (TEMPORAL.md §2.1; Cassandra production.adoc:72-79).
+        # Also checks vm.max_map_count ≥ 1048575, which the server nodes' user data sets (SETUP.md §4);
+        # Cassandra itself only warns below it.
+        - name: read-ahead
+          image: ${CASSANDRA_IMAGE}
+          securityContext: { privileged: true, runAsUser: 0 }
+          command:
+            - sh
+            - -c
+            - |
+              m="$(cat /proc/sys/vm/max_map_count)"
+              echo "vm.max_map_count: $m"
+              [ "$m" -ge 1048575 ] || { echo "vm.max_map_count below 1048575: nodes predate the user-data setting"; exit 1; }
+              dev="$(findmnt -no SOURCE /var/lib/cassandra | sed 's/\[.*//')"
+              case "$dev" in /dev/*) ;; *) echo "no block device behind /var/lib/cassandra: $dev"; exit 1 ;; esac
+              blockdev --setra 8 "$dev"
+              echo "$dev read-ahead: $(blockdev --getra "$dev") sectors"
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/cassandra }
+      containers:
+        - name: cassandra
+          image: ${CASSANDRA_IMAGE}
+          command: [bash, -c, "bash /config/configure.sh && exec docker-entrypoint.sh cassandra -f"]
+          env:
+            - { name: CASSANDRA_CLUSTER_NAME, value: temporal }
+            - { name: CASSANDRA_SEEDS, value: "cassandra-0.cassandra.${NS}.svc.cluster.local,cassandra-1.cassandra.${NS}.svc.cluster.local" }
+            - { name: CASSANDRA_ENDPOINT_SNITCH, value: GossipingPropertyFileSnitch }
+            - { name: CASSANDRA_DC, value: "${AWS_REGION}" }
+            # rack = AZ, from the pod's topology label (copied from the node)
+            - name: CASSANDRA_RACK
+              valueFrom: { fieldRef: { fieldPath: "metadata.labels['topology.kubernetes.io/zone']" } }
+            # Heap: half of the pod (6 GiB on 3 nodes, 13.5 GiB on 6); the default is computed from the host's RAM, even in a pod.
+            # With G1 (the default on JDK 17), MAX_HEAP_SIZE alone is set (cassandra-env.sh)
+            - { name: MAX_HEAP_SIZE, value: "${CASSANDRA_HEAP}" }
+          ports:
+            - { name: cql, containerPort: 9042 }
+            - { name: intra, containerPort: 7000 }
+          readinessProbe:
+            tcpSocket: { port: cql }
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "${CASSANDRA_CPU}", memory: ${CASSANDRA_MEMORY} }
+            limits: { memory: ${CASSANDRA_MEMORY} }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/cassandra }
+            - { name: config, mountPath: /config }
+      volumes:
+        - name: config
+          configMap: { name: cassandra-config }
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: ${STORAGE_CLASS}
+        resources:
+          requests: { storage: ${DATA_VOLUME_SIZE} }

@@ -1,0 +1,20 @@
+{
+  "cpu_max_cores": 7.9,
+  "node_cores": 8,
+  "cpu_share": 0.99,
+  "send_lag_p99_ms": 4734.975,
+  "send_lag_max_ms": 9576.447,
+  "saturated_anytime": true,
+  "behind_at": "2026-12-08T15:49:24Z",
+  "before_behind": {
+    "cpu_max_cores": null,
+    "cpu_share": null,
+    "cpu_measured": false,
+    "lag_onset": "2026-12-08T15:51:12Z"
+  },
+  "saturated": false,
+  "rule": "before the system fell behind",
+  "checked_by": "setup/orchestrator/lgcheck.sh",
+  "checked_utc": "2026-12-10T23:56:36Z",
+  "loadgen_job": "lg-dbos-w2a-max-c0-1170"
+}

@@ -1,0 +1,10 @@
+{
+  "system": "dbos",
+  "stack": "dbos",
+  "profile": "ebs",
+  "workloads": "w1a w1b w2a w2b w3a w4 w3b a1",
+  "points": "low max high",
+  "async_workload": "w4",
+  "harness_image": "<registry>/bench/orchestrator@sha256:78c1004be288a0e33b6806cb399fab81622f07326a10a1978de36581457b67a5",
+  "workload_naming": 2
+}

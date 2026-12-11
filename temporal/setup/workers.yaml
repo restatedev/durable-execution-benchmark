@@ -1,0 +1,131 @@
+# Temporal worker pods (TEMPORAL.md §1, SETUP.md §4): Deployments on the stack's 3 app nodes (apps-${STACK}), 18 pods × 2 vCPU /
+# 4 GiB (6 per node), each running 2 worker processes (NODE_PROCESSES, node:cluster). A worker process
+# polls one task queue:
+#   temporal-worker  polls ${TASK_QUEUE}: w (W1–W4 parents) or entities (A1)
+#   temporal-branch  polls branch: W4's child workflows and W2a/W2b's activities; scaled to 0 except in W2a, W2b, W4
+# W2a, W2b and W4 split the same 18 pods into 6 parent pods and 12 branch pods.
+# temporal.sh fills in ${APP_IMAGE} (temporal/, pinned by digest), ${TASK_QUEUE}, the replica counts, the stack
+# (${STACK}), its server namespace (${NS}) and its app namespace (${APP_NS}).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${APP_NS}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: temporal-worker
+  namespace: ${APP_NS}
+spec:
+  replicas: ${WORKER_REPLICAS}
+  selector:
+    matchLabels: { app: temporal-worker }
+  template:
+    metadata:
+      labels:
+        app: temporal-worker
+        bench/app: temporal
+    spec:
+      nodeSelector: { bench/pool: apps-${STACK} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: apps-${STACK}, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          # S4's standby app nodes (bench/standby taint) don't count until the join lifts the taint
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels: { app: temporal-worker }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: ${APP_IMAGE}
+          env:
+            - { name: TEMPORAL_ADDRESS, value: "temporal-frontend.${NS}.svc.cluster.local:7233" }
+            - { name: TEMPORAL_NAMESPACE, value: default }
+            - { name: TASK_QUEUE, value: "${TASK_QUEUE}" }
+            # 2 Node.js processes (node:cluster), each one worker, per 2-vCPU pod
+            - { name: NODE_PROCESSES, value: "2" }
+            # F1 (WORKLOAD.md §11): step counters that survive a SIGKILL, one file per process ("": off; orchestrate.sh)
+            - { name: STEP_COUNTER_DIR, value: "${STEP_COUNTER_DIR}" }
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+          ports:
+            - { name: metrics, containerPort: 9464 }
+          readinessProbe:
+            tcpSocket: { port: metrics }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "2", memory: 4Gi }
+            limits: { cpu: "2", memory: 4Gi }
+          volumeMounts:
+            - { name: counters, mountPath: /counters }
+      volumes:
+        - name: counters
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: temporal-branch
+  namespace: ${APP_NS}
+spec:
+  replicas: ${BRANCH_REPLICAS}
+  selector:
+    matchLabels: { app: temporal-branch }
+  template:
+    metadata:
+      labels:
+        app: temporal-branch
+        bench/app: temporal
+    spec:
+      nodeSelector: { bench/pool: apps-${STACK} }
+      tolerations:
+        - { key: bench/pool, operator: Equal, value: apps-${STACK}, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          # S4's standby app nodes (bench/standby taint) don't count until the join lifts the taint
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels: { app: temporal-branch }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: ${APP_IMAGE}
+          env:
+            - { name: TEMPORAL_ADDRESS, value: "temporal-frontend.${NS}.svc.cluster.local:7233" }
+            - { name: TEMPORAL_NAMESPACE, value: default }
+            - { name: TASK_QUEUE, value: branch }
+            - { name: NODE_PROCESSES, value: "2" }
+            # F1 (WORKLOAD.md §11): step counters that survive a SIGKILL, one file per process ("": off; orchestrate.sh)
+            - { name: STEP_COUNTER_DIR, value: "${STEP_COUNTER_DIR}" }
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+          ports:
+            - { name: metrics, containerPort: 9464 }
+          readinessProbe:
+            tcpSocket: { port: metrics }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "2", memory: 4Gi }
+            limits: { cpu: "2", memory: 4Gi }
+          volumeMounts:
+            - { name: counters, mountPath: /counters }
+      volumes:
+        - name: counters
+          emptyDir: {}
+---
+# Prometheus scrapes the worker pods (port 9464).
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: temporal-app
+  namespace: ${APP_NS}
+spec:
+  selector:
+    matchLabels: { bench/app: temporal }
+  podMetricsEndpoints:
+    - { port: metrics, path: /metrics }

@@ -1,0 +1,152 @@
+{
+  "system": "temporal",
+  "stack": "temporal",
+  "profile": "ebs",
+  "mode": "investigation",
+  "batch": "20261211-a1up",
+  "workload": "a1",
+  "run": "max",
+  "harness_image": "<registry>/bench/orchestrator@sha256:9660c82ef9c4944d119089f331088a22288d5c4dea75d0720a7699ac26bd1dc0",
+  "images": [
+    "<registry>/bench/temporal-app@sha256:580736f6bfce2dceda66975002f7da4cbc34d51ca9c02b174a0922c75d3eb48b",
+    "docker.io/library/cassandra:5.0.9@sha256:7e2afd76d5afb991f64c5d9be7d1f8abf749e7ab0e9daaccfd6e865efcece7cc",
+    "docker.io/opensearchproject/opensearch:2.19.7@sha256:3bfa1ec74d56928c2e018033d45c460ce2c0ea65a5cedd577de3102326c31b89",
+    "temporalio/admin-tools:1.32.2@sha256:4a95866efba29d7e17ab012df5232795e8b0ad0f7d5f9d1ec4df321f7792a754",
+    "temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670"
+  ],
+  "app_env": [
+    "NODE_PROCESSES=2",
+    "TASK_QUEUE=entities",
+    "TEMPORAL_ADDRESS=temporal-frontend.temporal.svc.cluster.local:7233",
+    "TEMPORAL_NAMESPACE=default"
+  ],
+  "nodes": [
+    {
+      "name": "ip-10-42-13-217.ec2.internal",
+      "pool": "apps-temporal",
+      "zone": "us-east-1d",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.3-eks-8ea3626",
+      "os": "Amazon Linux 2023.12.20261204",
+      "kernel": "6.18.65-130.183.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-19-132.ec2.internal",
+      "pool": "loadgen-temporal",
+      "zone": "us-east-1d",
+      "instance_type": "c8g.2xlarge",
+      "kubelet": "v1.37.3-eks-8ea3626",
+      "os": "Amazon Linux 2023.12.20261204",
+      "kernel": "6.18.65-130.183.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-26-118.ec2.internal",
+      "pool": "infra",
+      "zone": "us-east-1d",
+      "instance_type": "m8g.2xlarge",
+      "kubelet": "v1.37.1-eks-8418f54",
+      "os": "Amazon Linux 2023.12.20261102",
+      "kernel": "6.18.56-125.164.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-38-254.ec2.internal",
+      "pool": "loadgen-temporal",
+      "zone": "us-east-1a",
+      "instance_type": "c8g.2xlarge",
+      "kubelet": "v1.37.3-eks-8ea3626",
+      "os": "Amazon Linux 2023.12.20261204",
+      "kernel": "6.18.65-130.183.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-40-252.ec2.internal",
+      "pool": "temporal",
+      "zone": "us-east-1a",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.3-eks-8ea3626",
+      "os": "Amazon Linux 2023.12.20261204",
+      "kernel": "6.18.65-130.183.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-44-8.ec2.internal",
+      "pool": "infra",
+      "zone": "us-east-1a",
+      "instance_type": "m8g.2xlarge",
+      "kubelet": "v1.37.1-eks-8418f54",
+      "os": "Amazon Linux 2023.12.20261102",
+      "kernel": "6.18.56-125.164.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-54-144.ec2.internal",
+      "pool": "apps-temporal",
+      "zone": "us-east-1a",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.3-eks-8ea3626",
+      "os": "Amazon Linux 2023.12.20261204",
+      "kernel": "6.18.65-130.183.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-6-82.ec2.internal",
+      "pool": "temporal",
+      "zone": "us-east-1d",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.3-eks-8ea3626",
+      "os": "Amazon Linux 2023.12.20261204",
+      "kernel": "6.18.65-130.183.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-73-226.ec2.internal",
+      "pool": "temporal",
+      "zone": "us-east-1b",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.3-eks-8ea3626",
+      "os": "Amazon Linux 2023.12.20261204",
+      "kernel": "6.18.65-130.183.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-80-90.ec2.internal",
+      "pool": "loadgen-temporal",
+      "zone": "us-east-1b",
+      "instance_type": "c8g.2xlarge",
+      "kubelet": "v1.37.3-eks-8ea3626",
+      "os": "Amazon Linux 2023.12.20261204",
+      "kernel": "6.18.65-130.183.amzn2023.aarch64"
+    },
+    {
+      "name": "ip-10-42-86-7.ec2.internal",
+      "pool": "apps-temporal",
+      "zone": "us-east-1b",
+      "instance_type": "c8g.4xlarge",
+      "kubelet": "v1.37.3-eks-8ea3626",
+      "os": "Amazon Linux 2023.12.20261204",
+      "kernel": "6.18.65-130.183.amzn2023.aarch64"
+    }
+  ],
+  "system_config": "# temporal server config (ConfigMap temporal-config)\n# enable-template\nlog:\n  stdout: true\n  level: \"debug,info\"\n\npersistence:\n  datastores:\n    default:\n      cassandra:\n        datacenter: us-east-1\n        hosts: cassandra.temporal.svc.cluster.local\n        keyspace: temporal\n        maxConns: 20\n        port: 9042\n        replicationFactor: 3\n    visibility:\n      elasticsearch:\n        indices:\n          visibility: temporal_visibility_v1\n        url:\n          host: opensearch.temporal.svc.cluster.local:9200\n          scheme: http\n        version: v7\n  defaultStore: default\n  numHistoryShards: 512\n  visibilityStore: visibility\n\nglobal:\n  membership:\n    name: temporal\n    maxJoinDuration: 30s\n    broadcastAddress: {{ env \"POD_IP\" | quote }}\n\n  pprof:\n    port: 7936\n\n  metrics:\n    tags:\n      type: {{ env \"TEMPORAL_SERVICES\" | quote }}\n    prometheus:\n      listenAddress: 0.0.0.0:9090\n      timerType: histogram\n\nservices:\n  frontend:\n    rpc:\n      grpcPort: 7233\n      httpPort: 7243\n      membershipPort: 6933\n      bindOnIP: \"0.0.0.0\"\n\n  history:\n    rpc:\n      grpcPort: 7234\n      membershipPort: 6934\n      bindOnIP: \"0.0.0.0\"\n\n  matching:\n    rpc:\n      grpcPort: 7235\n      membershipPort: 6935\n      bindOnIP: \"0.0.0.0\"\n\n  worker:\n    rpc:\n      membershipPort: 6939\n      bindOnIP: \"0.0.0.0\"\n\nclusterMetadata:\n  enableGlobalNamespace: false\n  failoverVersionIncrement: 10\n  masterClusterName: \"active\"\n  currentClusterName: \"active\"\n  clusterInformation:\n    active:\n      enabled: true\n      initialFailoverVersion: 1\n      rpcName: \"temporal-frontend\"\n      rpcAddress: \"127.0.0.1:7233\"\n      httpAddress: \"127.0.0.1:7243\"\n\ndcRedirectionPolicy:\n  policy: \"noop\"\n  toDC: \"\"\n\narchival:\n  status: \"disabled\"\npublicClient:\n  hostPort: \"temporal-frontend:7233\"\n\ndynamicConfigClient:\n  filepath: \"/etc/temporal/dynamic_config/dynamic_config.yaml\"\n  pollInterval: \"10s\"\n# dynamic config (ConfigMap temporal-dynamic-config)\nadmin.matchingNamespaceTaskqueueToPartitionDispatchRate:\n- constraints: {}\n  value: 1000000\nadmin.matchingNamespaceToPartitionDispatchRate:\n- constraints: {}\n  value: 1000000\nfrontend.namespaceCount:\n- constraints: {}\n  value: 4000\nfrontend.namespaceRPS:\n- constraints: {}\n  value: 1000000\nfrontend.persistenceMaxQPS:\n- constraints: {}\n  value: 1000000\nfrontend.rps:\n- constraints: {}\n  value: 1000000\nhistory.persistenceMaxQPS:\n- constraints: {}\n  value: 1000000\nhistory.rps:\n- constraints: {}\n  value: 1000000\nmatching.persistenceMaxQPS:\n- constraints: {}\n  value: 1000000\nmatching.rps:\n- constraints: {}\n  value: 1000000\nsystem.visibilityPersistenceMaxWriteQPS:\n- constraints: {}\n  value: 1000000\n# cassandra.yaml settings changed from the image's defaults\nset -eu\nf=/etc/cassandra/cassandra.yaml\nset_key() { # set_key <key> <value>: replace the key (commented or not), or append it\n  if grep -qE \"^#? *$1:\" \"$f\"; then sed -i -E \"s|^#? *$1:.*|$1: $2|\" \"$f\"; else echo \"$1: $2\" >>\"$f\"; fi\n}\nset_key concurrent_writes 48\nset_key paxos_variant v2\ngrep -E '^(concurrent_writes|paxos_variant|endpoint_snitch|num_tokens|commitlog_sync|commitlog_sync_period):' \"$f\"\ncat /etc/cassandra/cassandra-rackdc.properties\n# server pods\ncassandra-0 ip-10-42-6-82.ec2.internal docker.io/library/cassandra:5.0.9@sha256:7e2afd76d5afb991f64c5d9be7d1f8abf749e7ab0e9daaccfd6e865efcece7cc req={\"cpu\":\"6\",\"memory\":\"12Gi\"} lim={\"memory\":\"12Gi\"}\ncassandra-1 ip-10-42-73-226.ec2.internal docker.io/library/cassandra:5.0.9@sha256:7e2afd76d5afb991f64c5d9be7d1f8abf749e7ab0e9daaccfd6e865efcece7cc req={\"cpu\":\"6\",\"memory\":\"12Gi\"} lim={\"memory\":\"12Gi\"}\ncassandra-2 ip-10-42-40-252.ec2.internal docker.io/library/cassandra:5.0.9@sha256:7e2afd76d5afb991f64c5d9be7d1f8abf749e7ab0e9daaccfd6e865efcece7cc req={\"cpu\":\"6\",\"memory\":\"12Gi\"} lim={\"memory\":\"12Gi\"}\nopensearch-0 ip-10-42-73-226.ec2.internal docker.io/opensearchproject/opensearch:2.19.7@sha256:3bfa1ec74d56928c2e018033d45c460ce2c0ea65a5cedd577de3102326c31b89 req={\"cpu\":\"1\",\"memory\":\"4Gi\"} lim={\"memory\":\"4Gi\"}\nopensearch-1 ip-10-42-40-252.ec2.internal docker.io/opensearchproject/opensearch:2.19.7@sha256:3bfa1ec74d56928c2e018033d45c460ce2c0ea65a5cedd577de3102326c31b89 req={\"cpu\":\"1\",\"memory\":\"4Gi\"} lim={\"memory\":\"4Gi\"}\nopensearch-2 ip-10-42-6-82.ec2.internal docker.io/opensearchproject/opensearch:2.19.7@sha256:3bfa1ec74d56928c2e018033d45c460ce2c0ea65a5cedd577de3102326c31b89 req={\"cpu\":\"1\",\"memory\":\"4Gi\"} lim={\"memory\":\"4Gi\"}\ntemporal-admintools-dd8db995d-zq56h ip-10-42-44-8.ec2.internal temporalio/admin-tools:1.32.2@sha256:4a95866efba29d7e17ab012df5232795e8b0ad0f7d5f9d1ec4df321f7792a754 req={} lim={}\ntemporal-frontend-cffd8dd9f-9jrvs ip-10-42-6-82.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"2\",\"memory\":\"2Gi\"} lim={\"memory\":\"2Gi\"}\ntemporal-frontend-cffd8dd9f-dgdx7 ip-10-42-40-252.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"2\",\"memory\":\"2Gi\"} lim={\"memory\":\"2Gi\"}\ntemporal-frontend-cffd8dd9f-f8v2g ip-10-42-73-226.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"2\",\"memory\":\"2Gi\"} lim={\"memory\":\"2Gi\"}\ntemporal-history-548cc8b547-9mlsw ip-10-42-6-82.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"4\",\"memory\":\"6Gi\"} lim={\"memory\":\"6Gi\"}\ntemporal-history-548cc8b547-ss729 ip-10-42-40-252.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"4\",\"memory\":\"6Gi\"} lim={\"memory\":\"6Gi\"}\ntemporal-history-548cc8b547-th5fh ip-10-42-73-226.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"4\",\"memory\":\"6Gi\"} lim={\"memory\":\"6Gi\"}\ntemporal-matching-7879655645-g68ct ip-10-42-40-252.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"2\",\"memory\":\"2Gi\"} lim={\"memory\":\"2Gi\"}\ntemporal-matching-7879655645-pwbf5 ip-10-42-6-82.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"2\",\"memory\":\"2Gi\"} lim={\"memory\":\"2Gi\"}\ntemporal-matching-7879655645-r6dlr ip-10-42-73-226.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"2\",\"memory\":\"2Gi\"} lim={\"memory\":\"2Gi\"}\ntemporal-store-reset-mbjpp ip-10-42-44-8.ec2.internal temporalio/admin-tools:1.32.2@sha256:4a95866efba29d7e17ab012df5232795e8b0ad0f7d5f9d1ec4df321f7792a754 req={} lim={}\ntemporal-worker-8994f9846-pkwp7 ip-10-42-73-226.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"500m\",\"memory\":\"1Gi\"} lim={\"memory\":\"1Gi\"}\ntemporal-worker-8994f9846-tn5jd ip-10-42-6-82.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"500m\",\"memory\":\"1Gi\"} lim={\"memory\":\"1Gi\"}\ntemporal-worker-8994f9846-xm9pf ip-10-42-40-252.ec2.internal temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670 req={\"cpu\":\"500m\",\"memory\":\"1Gi\"} lim={\"memory\":\"1Gi\"}",
+  "target_args": "--temporal-address dns:///temporal-frontend-headless.temporal.svc.cluster.local:7233 --temporal-namespace default",
+  "workload_naming": 2,
+  "search": {
+    "order": "up",
+    "start": 2025,
+    "factor": 1.1,
+    "held": {
+      "warmup": "30s",
+      "duration": "600s"
+    },
+    "stop": "at the first held step that fails; no ramp, confirmation, bisection or extension",
+    "p99_limit_rule": {
+      "reference_rate": 10,
+      "floor_ms": 1000,
+      "factor_of_reference_p50": 10
+    }
+  },
+  "preload_settle": {
+    "check": "preload",
+    "method": "server CPU",
+    "idle_cores": 0.14,
+    "limit_cores": 1.14,
+    "last_cores": 0.76,
+    "waited_s": 586,
+    "reached": true,
+    "after_preload_job_s": 304
+  }
+}

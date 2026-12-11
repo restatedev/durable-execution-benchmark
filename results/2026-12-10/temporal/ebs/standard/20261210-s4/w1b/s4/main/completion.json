@@ -1,0 +1,1 @@
+{"event": "join", "event_unix_s": 1796874467, "accepted_by_event": 51002, "accepted": 211752, "completed": 211752, "baseline_backlog_max": 74, "backlog_max": 2752, "backlog_max_at_s": 9, "t_clear_s": 10, "t_drain_s": 599, "t_keepup_s": 0, "t_accept_s": 13, "observed_until_s": 600}

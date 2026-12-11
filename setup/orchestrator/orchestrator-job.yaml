@@ -1,0 +1,83 @@
+# The run orchestrator as a Kubernetes Job on an infra node, so a batch doesn't depend on a workstation.
+# Rendered and applied by start.sh. Its log is also uploaded next to the results.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${JOB_NAME}
+  namespace: bench
+  labels:
+    app: orchestrator
+    bench/stack: "${STACK}"
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 604800
+  template:
+    metadata:
+      labels:
+        app: orchestrator
+    spec:
+      serviceAccountName: orchestrator
+      restartPolicy: Never
+      nodeSelector: { bench/pool: infra }
+      containers:
+        - name: orchestrator
+          image: ${HARNESS_IMAGE}
+          command:
+            - bash
+            - -c
+            - |
+              bash /bench/setup/orchestrator/orchestrate.sh 2>&1 | tee /tmp/orchestrator.log
+              rc=${PIPESTATUS[0]}
+              aws s3 cp --only-show-errors /tmp/orchestrator.log "s3://$RESULTS_BUCKET/$STACK/$PROFILE/$MODE/$BATCH_ID/orchestrator.log"
+              exit "$rc"
+          env:
+            - { name: SYSTEM, value: "${SYSTEM}" }
+            - { name: STACK, value: "${STACK}" }
+            - { name: PROFILE, value: "${PROFILE}" }
+            - { name: MODE, value: "${MODE}" }
+            - { name: BATCH_ID, value: "${BATCH_ID}" }
+            - { name: WORKLOADS, value: "${WORKLOADS}" }
+            - { name: POINTS, value: "${POINTS}" }
+            - { name: RESULTS_BUCKET, value: "${RESULTS_BUCKET}" }
+            - { name: HARNESS_IMAGE, value: "${HARNESS_IMAGE}" }
+            - { name: AWS_REGION, value: "${AWS_REGION}" }
+            - { name: AFTER_JOB, value: "${AFTER_JOB}" }
+            - { name: MAX_FROM, value: "${MAX_FROM}" }
+            - { name: MAX_START, value: "${MAX_START}" }
+            - { name: MAX_BISECT, value: "${MAX_BISECT}" }
+            - { name: MAX_HOLD, value: "${MAX_HOLD}" }
+            - { name: HIGH_FRACTION, value: "${HIGH_FRACTION}" }
+            - { name: REF_RATE, value: "${REF_RATE}" }
+            - { name: P99_FLOOR_MS, value: "${P99_FLOOR_MS}" }
+            - { name: LIMIT_FACTOR, value: "${LIMIT_FACTOR}" }
+            - { name: P99_CEILING_MS, value: "${P99_CEILING_MS}" }
+            - { name: EXT_FACTOR, value: "${EXT_FACTOR}" }
+            - { name: SF_TIME_SCALE, value: "${SF_TIME_SCALE}" }
+            - { name: S2_PCT, value: "${S2_PCT}" }
+            - { name: ASYNC_WORKLOAD, value: "${ASYNC_WORKLOAD}" }
+            - { name: S34_WORKLOAD, value: "${S34_WORKLOAD}" }
+            - { name: S4_PCT, value: "${S4_PCT}" }
+            - { name: FIXED_RATES, value: "${FIXED_RATES}" }
+            - { name: F2_ZONE_ID, value: "${F2_ZONE_ID}" }
+            - { name: RESTATE_SCOPE, value: "${RESTATE_SCOPE}" }
+            # system-specific: all systems
+            - { name: APP_IMAGE, value: "${APP_IMAGE}" }
+            - { name: STORAGE_CLASS, value: "${STORAGE_CLASS}" }
+            - { name: DATA_VOLUME_SIZE, value: "${DATA_VOLUME_SIZE}" }
+            # restate.sh
+            - { name: RESTATE_IMAGE, value: "${RESTATE_IMAGE}" }
+            - { name: SNAPSHOT_BUCKET, value: "${SNAPSHOT_BUCKET}" }
+            - { name: RESTATE_CONFIG_EXTRA, value: "${RESTATE_CONFIG_EXTRA}" }
+            # temporal.sh
+            - { name: CASSANDRA_IMAGE, value: "${CASSANDRA_IMAGE}" }
+            - { name: OPENSEARCH_IMAGE, value: "${OPENSEARCH_IMAGE}" }
+            - { name: SERVER_TAG, value: "${SERVER_TAG}" }
+            - { name: ADMINTOOLS_TAG, value: "${ADMINTOOLS_TAG}" }
+            - { name: OPENSEARCH_STORAGE_CLASS, value: "${OPENSEARCH_STORAGE_CLASS}" }
+            # dbos.sh
+            - { name: POSTGRES_IMAGE, value: "${POSTGRES_IMAGE}" }
+          resources:
+            requests: { cpu: 500m, memory: 512Mi }
+            # the outcome analysis of an asynchronous run holds its request logs in memory: about 3.2 GB for
+            # 14.8 M requests (Restate S3 on timed W1b)
+            limits: { memory: 16Gi }

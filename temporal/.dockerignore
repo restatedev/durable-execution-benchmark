@@ -1,0 +1,7 @@
+node_modules
+lib
+Dockerfile
+.*
+*.tsbuildinfo
+*.md
+env

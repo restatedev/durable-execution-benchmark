@@ -1,0 +1,61 @@
+# kube-prometheus-stack 92.14.0: Prometheus, Grafana, node-exporter and kube-state-metrics on the
+# infra nodes. node-exporter runs on every node (it tolerates all taints), so CPU, disk and network
+# of the server, app and load generator nodes are recorded for every run.
+crds:
+  enabled: true
+
+alertmanager:
+  enabled: false
+
+# Not reachable on EKS (managed control plane)
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeEtcd: { enabled: false }
+kubeProxy: { enabled: false }
+
+defaultRules:
+  create: false
+
+prometheusOperator:
+  nodeSelector: { bench/pool: infra }
+  admissionWebhooks:
+    patch:
+      nodeSelector: { bench/pool: infra }
+
+kube-state-metrics:
+  nodeSelector: { bench/pool: infra }
+
+prometheus-node-exporter:
+  tolerations:
+    - operator: Exists
+
+grafana:
+  nodeSelector: { bench/pool: infra }
+  persistence:
+    enabled: false
+  sidecar:
+    dashboards:
+      enabled: true
+      searchNamespace: ALL
+
+prometheus:
+  prometheusSpec:
+    nodeSelector: { bench/pool: infra }
+    scrapeInterval: 10s
+    evaluationInterval: 30s
+    retention: 30d
+    # pick up every PodMonitor / ServiceMonitor in the cluster, not only the chart's own
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: { cpu: "2", memory: 8Gi }
+      limits: { memory: 12Gi }
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 200Gi

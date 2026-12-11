@@ -1,0 +1,42 @@
+{
+  "instances": 3,
+  "offered_rate": 3165,
+  "scheduled": 1895787,
+  "ok": 1250132,
+  "failed": 308,
+  "dropped": 645347,
+  "retries": 1457146,
+  "throughput": 2083.5533333333333,
+  "unfinished": 0,
+  "ok_all_phases": 1344887,
+  "p50_ms_max": 32.719,
+  "p99_ms_max": 274726.911,
+  "failures": {
+    "timeout": 308
+  },
+  "p99_limit_ms": 1000,
+  "pass": false,
+  "latency": {
+    "count": 1250132,
+    "mean_ms": 29955.822942370887,
+    "p50_ms": 31.679,
+    "p90_ms": 220200.959,
+    "p99_ms": 267517.951,
+    "p999_ms": 288096.255,
+    "max_ms": 300154.879
+  },
+  "latency_by_class": null,
+  "loadgen": {
+    "cpu_max_cores": 7.93,
+    "node_cores": 8,
+    "cpu_share": 0.99,
+    "send_lag_p99_ms": 3143.679,
+    "send_lag_max_ms": 10002.431,
+    "saturated": true
+  },
+  "started": "2026-12-08T13:19:18Z",
+  "ended": "2026-12-08T13:30:03Z",
+  "step_executions": 4035585,
+  "step_executions_expected": 4034661,
+  "steps_match": false
+}

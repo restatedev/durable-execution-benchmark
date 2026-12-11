@@ -1,0 +1,344 @@
+[
+  {
+    "fault": "container-kill",
+    "pod": "restate-svc-5cf95cc87f-ncndv",
+    "node": "ip-10-42-6-72.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://26bbcc2ff9ae7799e70da5d888483148eecd2d0fc57c4554802672d61a8cb925",
+    "action": "kill-container",
+    "container_id": "26bbcc2ff9ae7799e70da5d888483148eecd2d0fc57c4554802672d61a8cb925",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod8c911f9a_4f1f_4949_9ecf_497cae9dc6d7.slice/cri-containerd-26bbcc2ff9ae7799e70da5d888483148eecd2d0fc57c4554802672d61a8cb925.scope",
+    "pids": [
+      400070,
+      400110,
+      400173,
+      400289
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:14:27.912423760Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-2lfbt",
+    "node": "ip-10-42-6-72.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://87dbc118b6641da289263c12bd2c4fa5e4865da2200f347bc33212034be58bd0",
+    "action": "kill-container",
+    "container_id": "87dbc118b6641da289263c12bd2c4fa5e4865da2200f347bc33212034be58bd0",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod049ec7f9_bd72_4fc9_8462_6f8668a567e9.slice/cri-containerd-87dbc118b6641da289263c12bd2c4fa5e4865da2200f347bc33212034be58bd0.scope",
+    "pids": [
+      400551,
+      400566,
+      400574,
+      400575
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:14:57.906980101Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-svc-5cf95cc87f-ttwww",
+    "node": "ip-10-42-52-24.ec2.internal",
+    "zone": "use1-az2",
+    "container": "containerd://1555a9671f48a1d637fb5fa5dea89109e70937b42bd84ee1f5c6a6e56afe32a9",
+    "action": "kill-container",
+    "container_id": "1555a9671f48a1d637fb5fa5dea89109e70937b42bd84ee1f5c6a6e56afe32a9",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod4125b1e7_fbc0_4819_8eee_768f7958a39a.slice/cri-containerd-1555a9671f48a1d637fb5fa5dea89109e70937b42bd84ee1f5c6a6e56afe32a9.scope",
+    "pids": [
+      400184,
+      400199,
+      400207,
+      400208
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:15:27.918422130Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-m4dpp",
+    "node": "ip-10-42-6-72.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://b5737648127bd6a09c8cdc6cf67d8fb7851cdeda87d14386a40db908fcfa8f91",
+    "action": "kill-container",
+    "container_id": "b5737648127bd6a09c8cdc6cf67d8fb7851cdeda87d14386a40db908fcfa8f91",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-podf5c3efd4_f8a4_4715_85d9_cafe36985636.slice/cri-containerd-b5737648127bd6a09c8cdc6cf67d8fb7851cdeda87d14386a40db908fcfa8f91.scope",
+    "pids": [
+      400986,
+      400999,
+      401041,
+      401042
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:15:57.910081916Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-wl8w6",
+    "node": "ip-10-42-52-24.ec2.internal",
+    "zone": "use1-az2",
+    "container": "containerd://9081a63b886f87a0c72d1bd3f3802ce4e0280efc96c9a908ce5884968ac75049",
+    "action": "kill-container",
+    "container_id": "9081a63b886f87a0c72d1bd3f3802ce4e0280efc96c9a908ce5884968ac75049",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-podef1276a2_4b92_412d_8a60_a78255148f41.slice/cri-containerd-9081a63b886f87a0c72d1bd3f3802ce4e0280efc96c9a908ce5884968ac75049.scope",
+    "pids": [
+      399917,
+      399963,
+      400050,
+      400057
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:16:27.916684849Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-hrzlm",
+    "node": "ip-10-42-6-72.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://51218f5b616a5a50d73e0fd6f55d949e66668294f6b4ab1949aa53e8605a2151",
+    "action": "kill-container",
+    "container_id": "51218f5b616a5a50d73e0fd6f55d949e66668294f6b4ab1949aa53e8605a2151",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod3f28c0dc_97a3_47a3_b6bf_351c747c53d2.slice/cri-containerd-51218f5b616a5a50d73e0fd6f55d949e66668294f6b4ab1949aa53e8605a2151.scope",
+    "pids": [
+      400153,
+      400167,
+      400523,
+      400524
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:16:57.904918718Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-4dbdc",
+    "node": "ip-10-42-91-238.ec2.internal",
+    "zone": "use1-az4",
+    "container": "containerd://f8b6a107fe4cf7045d526fc4fc1f5257ffcfedd09a07e48c9b9b6c281eff9b1e",
+    "action": "kill-container",
+    "container_id": "f8b6a107fe4cf7045d526fc4fc1f5257ffcfedd09a07e48c9b9b6c281eff9b1e",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-podf1787f3d_1783_4548_b94a_a644af9672fe.slice/cri-containerd-f8b6a107fe4cf7045d526fc4fc1f5257ffcfedd09a07e48c9b9b6c281eff9b1e.scope",
+    "pids": [
+      399785,
+      399814,
+      399929,
+      399931
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:17:27.912132441Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-ht7qv",
+    "node": "ip-10-42-91-238.ec2.internal",
+    "zone": "use1-az4",
+    "container": "containerd://3dab83526dbdc162424ccfe79d59e05c8c815af5a716abb850db1ccfc4447ddd",
+    "action": "kill-container",
+    "container_id": "3dab83526dbdc162424ccfe79d59e05c8c815af5a716abb850db1ccfc4447ddd",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod2df47a10_699c_4d74_9803_6a151d25db70.slice/cri-containerd-3dab83526dbdc162424ccfe79d59e05c8c815af5a716abb850db1ccfc4447ddd.scope",
+    "pids": [
+      399993,
+      400011,
+      400021,
+      400022
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:17:57.908301825Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-svc-5cf95cc87f-xzc8q",
+    "node": "ip-10-42-6-72.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://38e746298a52bed5bb6c95b4ef542d946a19c9b048ee0c0ff7356a81a97bcbe8",
+    "action": "kill-container",
+    "container_id": "38e746298a52bed5bb6c95b4ef542d946a19c9b048ee0c0ff7356a81a97bcbe8",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-podfeae5379_dea5_41b4_9c8f_23173fb3e611.slice/cri-containerd-38e746298a52bed5bb6c95b4ef542d946a19c9b048ee0c0ff7356a81a97bcbe8.scope",
+    "pids": [
+      400877,
+      400941,
+      401005,
+      401007
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:18:27.911141161Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-4b7hl",
+    "node": "ip-10-42-52-24.ec2.internal",
+    "zone": "use1-az2",
+    "container": "containerd://3dc211c819656b9373a3ba7686081ac1855d40c2d98972a38672a897e283ac43",
+    "action": "kill-container",
+    "container_id": "3dc211c819656b9373a3ba7686081ac1855d40c2d98972a38672a897e283ac43",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod01dc021b_f20a_47d0_89d2_0346cbe78f75.slice/cri-containerd-3dc211c819656b9373a3ba7686081ac1855d40c2d98972a38672a897e283ac43.scope",
+    "pids": [
+      399928,
+      399965,
+      400051,
+      400058
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:18:57.928971665Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-svc-5cf95cc87f-7n4k2",
+    "node": "ip-10-42-91-238.ec2.internal",
+    "zone": "use1-az4",
+    "container": "containerd://ed01758beff2abb2d18eede0a98bfa08c5601c2f22013969e899145b641e7c74",
+    "action": "kill-container",
+    "container_id": "ed01758beff2abb2d18eede0a98bfa08c5601c2f22013969e899145b641e7c74",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-podffad3ec2_2206_49e0_aa21_a6f563971c54.slice/cri-containerd-ed01758beff2abb2d18eede0a98bfa08c5601c2f22013969e899145b641e7c74.scope",
+    "pids": [
+      399134,
+      399151,
+      399238,
+      399249
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:19:27.908964167Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-dl6s7",
+    "node": "ip-10-42-91-238.ec2.internal",
+    "zone": "use1-az4",
+    "container": "containerd://1e5c1fdfd382b3131dc39cf83f836e1bfd612f7964a9e37926d26068344e889d",
+    "action": "kill-container",
+    "container_id": "1e5c1fdfd382b3131dc39cf83f836e1bfd612f7964a9e37926d26068344e889d",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod826405cd_3342_4ce8_acce_e471fcdbf6ea.slice/cri-containerd-1e5c1fdfd382b3131dc39cf83f836e1bfd612f7964a9e37926d26068344e889d.scope",
+    "pids": [
+      399216,
+      399230,
+      399279,
+      399280
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:19:57.902353120Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-wspw9",
+    "node": "ip-10-42-91-238.ec2.internal",
+    "zone": "use1-az4",
+    "container": "containerd://a0c7f147bc951f5be73bba8bda5d8fdc112e927fcde7eadcf2d24f16c7a67b13",
+    "action": "kill-container",
+    "container_id": "a0c7f147bc951f5be73bba8bda5d8fdc112e927fcde7eadcf2d24f16c7a67b13",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod31992306_f6ce_4ad7_8645_6b471ae8d58a.slice/cri-containerd-a0c7f147bc951f5be73bba8bda5d8fdc112e927fcde7eadcf2d24f16c7a67b13.scope",
+    "pids": [
+      399795,
+      399816,
+      399930,
+      399932
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:20:27.910346931Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-9wlnm",
+    "node": "ip-10-42-52-24.ec2.internal",
+    "zone": "use1-az2",
+    "container": "containerd://d0842db756cf820ea3a769618c3417887bd888b6b92518d84141b9789d932bba",
+    "action": "kill-container",
+    "container_id": "d0842db756cf820ea3a769618c3417887bd888b6b92518d84141b9789d932bba",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-podd96adbdc_8159_49c4_b24c_3990ac732d8f.slice/cri-containerd-d0842db756cf820ea3a769618c3417887bd888b6b92518d84141b9789d932bba.scope",
+    "pids": [
+      400036,
+      400049,
+      400149,
+      400150
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:20:57.909023873Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-svc-5cf95cc87f-sj7tb",
+    "node": "ip-10-42-91-238.ec2.internal",
+    "zone": "use1-az4",
+    "container": "containerd://062bd718599f35127f57dafaf32d1086b697c9eda56be11df373baf6542ee900",
+    "action": "kill-container",
+    "container_id": "062bd718599f35127f57dafaf32d1086b697c9eda56be11df373baf6542ee900",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod35f737be_e9ee_4d4c_982b_8e394e3996dd.slice/cri-containerd-062bd718599f35127f57dafaf32d1086b697c9eda56be11df373baf6542ee900.scope",
+    "pids": [
+      399840,
+      399861,
+      399968,
+      399969
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:21:27.907344124Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-trcbb",
+    "node": "ip-10-42-6-72.ec2.internal",
+    "zone": "use1-az1",
+    "container": "containerd://2111f21821c97c6a92bfa8977892151eed10723112e21816006aa69596d8aca3",
+    "action": "kill-container",
+    "container_id": "2111f21821c97c6a92bfa8977892151eed10723112e21816006aa69596d8aca3",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod20e4a8c6_8252_4d84_9faa_6b36e52bb551.slice/cri-containerd-2111f21821c97c6a92bfa8977892151eed10723112e21816006aa69596d8aca3.scope",
+    "pids": [
+      400922,
+      400954,
+      401020,
+      401022
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:21:57.922791962Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-branch-6785765757-g2tv8",
+    "node": "ip-10-42-52-24.ec2.internal",
+    "zone": "use1-az2",
+    "container": "containerd://d7f888d37ce2768e47e9040cdf2f78f7ea51f07b09183f77e4d9b931c346ca2b",
+    "action": "kill-container",
+    "container_id": "d7f888d37ce2768e47e9040cdf2f78f7ea51f07b09183f77e4d9b931c346ca2b",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod76c92c40_81a6_446e_98cf_9cf238453b69.slice/cri-containerd-d7f888d37ce2768e47e9040cdf2f78f7ea51f07b09183f77e4d9b931c346ca2b.scope",
+    "pids": [
+      399449,
+      399462,
+      399470,
+      399471
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:22:27.914072649Z",
+    "left": 0
+  },
+  {
+    "fault": "container-kill",
+    "pod": "restate-svc-5cf95cc87f-qjlcw",
+    "node": "ip-10-42-52-24.ec2.internal",
+    "zone": "use1-az2",
+    "container": "containerd://0de57a1882099b880bb90773c3758ad0a87d23eef7d222e235523f1c68fe340a",
+    "action": "kill-container",
+    "container_id": "0de57a1882099b880bb90773c3758ad0a87d23eef7d222e235523f1c68fe340a",
+    "cgroup": "/sys/fs/cgroup/kubepods.slice/kubepods-pod5e0216cb_2340_4a22_ab56_f95981aa34a0.slice/cri-containerd-0de57a1882099b880bb90773c3758ad0a87d23eef7d222e235523f1c68fe340a.scope",
+    "pids": [
+      399045,
+      399058,
+      399094,
+      399106
+    ],
+    "method": "cgroup.kill",
+    "t": "2026-12-09T17:22:57.909372777Z",
+    "left": 0
+  }
+]
